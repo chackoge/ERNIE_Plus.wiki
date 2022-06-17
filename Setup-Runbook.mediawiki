@@ -38,7 +38,7 @@ EOF
 
 === Script Tools ===
 
-* PCRE grep: <code>sudo dnf install -y pcre-tools</code>
+* [ ] TODO package is not available. PCRE grep: <code>sudo dnf install -y pcre-tools</code>
 * GNU Parallel: <code>sudo dnf install -y parallel</code>
 
 === Storage ===
