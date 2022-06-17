@@ -12,6 +12,17 @@
 # Copy and paste SSH command from the bastion session context menu
 #* The command can be actually much simplified to <code>ssh -J {bastion session host} {user}@{machine private IP}</code>
 #* OCI provides only private DNS, so a publicly available host has to be accessed by IP until you associate a hostname yousrself: via <code>/etc/hosts</code>, configuring your own DNS records or using a Dynamic DNS third-party service.
+# Add Oracle Linux 8 EPEL repo:
+```Bash
+sudo tee /etc/yum.repos.d/ol8-epel.repo<<EOF
+[ol8_developer_EPEL]
+name= Oracle Linux \$releasever EPEL (\$basearch)
+baseurl=https://yum.oracle.com/repo/OracleLinux/OL8/developer/EPEL/\$basearch/
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
+gpgcheck=1
+enabled=1
+EOF
+```
 
 === Configure groups and users ===
 
