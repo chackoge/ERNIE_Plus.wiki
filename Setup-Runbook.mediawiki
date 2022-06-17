@@ -22,7 +22,7 @@
 === Interactive Tools ===
 
 * <code>Midnight Commander</code>, an Orthodox File Manager (OFM): <code>sudo dnf install -y mc</code>
-** ''v4.8.19 is the latest available in the ssystem repos. v4.8.27 package from a custom repo errors out.''
+** ''v4.8.19 is the latest available in the system repos. Newer version binaries are not available yet for the RHEL 8 family.''
 * <code>glances</code>, advanced <code>top</code>-like server resource stats: <code>sudo dnf install -y glances</code>
 
 === Script Tools ===
