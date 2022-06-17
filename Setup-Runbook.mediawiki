@@ -1,17 +1,32 @@
+== Oracle Cloud (OCI) ==
+
+# Add users to the tenancy
+# Create VCN: Main Menu > Networking > Virtual Cloud Network > Start VCN Wizard
+
+0.0.0.0/0
+
 == Linux VM ==
 
 # Select Oracle Linux image
-# Ashburn AD2 region
-# Customize shape:
+# `Ashburn AD2` Availability Domain
+# Select shape:
+#* Virtual Machine
 #* AMD
-#* 64 CPU cores
-#* 128 GB VM
-# Put it into a private subnet
+#* Customize: 64 CPU cores, 128 GB VM
+# Networking > select the VCN and the private subnet
+# Add an SSH public key for the initial <code>opc</code> user
 # Wait until the VM is created. Enable Bastion in plug-ins.
-# Create a session on the bastion.
-# Copy and paste SSH command from the bastion session context menu
-#* The command can be actually much simplified to <code>ssh -J {bastion session host} {user}@{machine private IP}</code>
+
+== Access ==
+
+# Make sure a client is set up with an SSH private key
+# Create a session on the bastion using the corresponding SSH public key
+# Copy and paste a generated SSH command from the bastion session context menu
+#* The command can be actually much simplified to <code>ssh -J {bastion session host} {user}@{server private IP}</code>
 #* OCI provides only private DNS, so a publicly available host has to be accessed by IP until you associate a hostname yousrself: via <code>/etc/hosts</code>, configuring your own DNS records or using a Dynamic DNS third-party service.
+
+=== Configure Linux ===
+
 # Add Oracle Linux 8 EPEL repo:
 ```Bash
 sudo tee /etc/yum.repos.d/ol8-epel.repo<<EOF
@@ -23,9 +38,6 @@ gpgcheck=1
 enabled=1
 EOF
 ```
-
-=== Configure groups and users ===
-
 # Increase <code>sudo</code> timeout: set <code>sudo sed --in-place --regexp-extended 's/(Defaults.*env_reset).*/\1,timestamp_timeout=60/' /etc/sudoers</code>
 #* The default is 5.
 # Create the core team group: <code>sudo groupadd devs</code>
