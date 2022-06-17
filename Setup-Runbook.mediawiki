@@ -1,6 +1,7 @@
 == Oracle Cloud (OCI) ==
 
-# Add OCI users to the tenancy
+# Login as a tenant admin to [https://cloud.oracle.com/dashboard OCI]
+# Add other OCI tenant admin users to the tenancy
 # Create compartment: <code>working</code>. Use this compartment for all created resources.
 # Create a VCN: Main Menu > Networking > Virtual Cloud Network > Start VCN Wizard
 # Create a bastion:
