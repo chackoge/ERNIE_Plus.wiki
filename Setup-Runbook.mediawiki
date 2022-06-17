@@ -22,7 +22,7 @@
 == Access ==
 
 # Make sure a client is set up with an SSH private key
-# Create a session for a Linux user on the [https://cloud.oracle.com/security/bastion bastion] using the corresponding SSH public key. Bastion will propagate this key to that user.
+# Create a session for a Linux user on the [https://cloud.oracle.com/security/bastion bastion] using the corresponding SSH public key. The bastion will propagate this key to that user. This key can then be added to <code>authorized_keys</code> permanently and this step can be skipped in the future.
 # Copy and paste a generated SSH command from the bastion session context menu
 #* The command can be actually much simplified to <code>ssh -J {bastion session host} {user}@{server private IP}</code>
 #* OCI provides only private DNS, so a publicly available host has to be accessed by IP until you associate a hostname yousrself: via <code>/etc/hosts</code>, configuring your own DNS records or using a Dynamic DNS third-party service.
