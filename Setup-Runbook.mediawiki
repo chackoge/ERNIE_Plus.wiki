@@ -1,9 +1,9 @@
 == Oracle Cloud (OCI) ==
 
-# Add users to the tenancy
-# Create VCN: Main Menu > Networking > Virtual Cloud Network > Start VCN Wizard
-
-0.0.0.0/0
+# Add OCI users to the tenancy
+# Create a VCN: Main Menu > Networking > Virtual Cloud Network > Start VCN Wizard
+# Create a bastion:
+#* CIDR block allowlist = <code>0.0.0.0/0</code>
 
 == Linux VM ==
 
