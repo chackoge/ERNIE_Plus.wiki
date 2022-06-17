@@ -46,12 +46,12 @@ EOF
 === Interactive Tools ===
 
 * <code>Midnight Commander</code>, an Orthodox File Manager (OFM): <code>sudo dnf install -y mc</code>
-** ''v4.8.19 is the latest available in the system repos. Newer version binaries are not available yet for the RHEL 8 family.''
+** [ ] TODO report. ''v4.8.19 is the latest available in the system repos. Newer version binaries are not available yet for the RHEL 8 family.''
 * <code>glances</code>, advanced <code>top</code>-like server resource stats: <code>sudo dnf install -y glances</code>
 
 === Script Tools ===
 
-* [ ] TODO package is not available. PCRE grep: <code>sudo dnf install -y pcre-tools</code>
+* [ ] TODO package is not available: report. PCRE grep: <code>sudo dnf install -y pcre-tools</code>
 * GNU Parallel: <code>sudo dnf install -y parallel</code>
 
 === Storage ===
