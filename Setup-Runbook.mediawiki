@@ -16,6 +16,7 @@
 === Configure groups and users ===
 
 # Increase <code>sudo</code> timeout: set <code>sudo sed --in-place --regexp-extended 's/(Defaults.*env_reset).*/\1,timestamp_timeout=60/' /etc/sudoers</code>
+#* The default is 5.
 # Create the core team group: <code>sudo groupadd devs</code>
 # [ ] TBD. Create end user group: <code>sudo groupadd devs</code>
 # Configure SSH: upload and copy [https://github.com/NETESOLUTIONS/ERNIE/blob/master/Config/Linux/etc/ssh/sshd_config sshd_config] file to <code>/etc/ssh/</code>
