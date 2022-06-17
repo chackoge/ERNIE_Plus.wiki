@@ -28,7 +28,10 @@
 
 === Configure Linux ===
 
-# Add Oracle Linux 8 EPEL repo:
+* Increase <code>sudo</code> timeout: set <code>sudo sed --in-place --regexp-extended 's/(Defaults.*env_reset).*/\1,timestamp_timeout=60/' /etc/sudoers</code>
+** The default is 5.
+* Create the core team group: <code>sudo groupadd devs</code>
+* Add Oracle Linux 8 EPEL repo:
 ```Bash
 sudo tee /etc/yum.repos.d/ol8-epel.repo<<EOF
 [ol8_developer_EPEL]
@@ -39,9 +42,6 @@ gpgcheck=1
 enabled=1
 EOF
 ```
-# Increase <code>sudo</code> timeout: set <code>sudo sed --in-place --regexp-extended 's/(Defaults.*env_reset).*/\1,timestamp_timeout=60/' /etc/sudoers</code>
-#* The default is 5.
-# Create the core team group: <code>sudo groupadd devs</code>
 
 === Interactive Tools ===
 
