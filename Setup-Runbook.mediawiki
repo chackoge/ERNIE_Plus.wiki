@@ -22,14 +22,9 @@
 
 === Interactive Tools ===
 
-* DNF – The Next Generation Package Management Utility: <code>yum install dnf -y</code>
-* <code>Midnight Commander</code>, an Orthodox File Manager (OFM): <code>sudo yum install -y mc</code>
+* <code>Midnight Commander</code>, an Orthodox File Manager (OFM): <code>sudo dnf install -y mc</code>
 ** ''v4.8.27 package errors out with dnf, but works with yum!''
 * <code>glances</code>, advanced <code>top</code>-like server resource stats: <code>sudo dnf install -y glances</code>
-* [ ] TBD. SELinux troubleshooting tool: <code>sudo dnf install -y setroubleshoot</code>
-* <code>AJPClient vBugFix</code>
-*# [https://bz.apache.org/bugzilla/attachment.cgi?id=25106 Download] (see [https://bz.apache.org/bugzilla/show_bug.cgi?id=47242 ASF Bugzilla – Bug 47242 request for AJP command line client])
-*# <code>sudo mv -v ajpc.jar /usr/local/bin/</code>
 
 === Script Tools ===
 
