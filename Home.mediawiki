@@ -1,0 +1,68 @@
+== About this Wiki ==
+
+* This Wiki runs on [https://help.github.com/articles/about-github-wikis GitHub Wiki engine] that supports 9 types of Wiki markup. The convention is to use [https://www.mediawiki.org/wiki/Help:Formatting MediaWiki markup] which is the one that should be most familiar to team members.
+* Advanced help (e.g. how do I make a pre-formatted block inside a numbered list?) could be obtained at [https://meta.wikimedia.org/wiki/Help:Editing_FAQ MediaWiki Editing FAQ]
+* If you prefer, you can use Markdown markup. See [https://help.github.com/categories/wiki GitHub help] or the latest [http://spec.commonmark.org CommonMark spec] for more details on GitHub-Flavored Markdown (GFM). You can use [http://pandoc.org Pandoc] if you need to convert a particular page between MediaWiki and GFM markups.
+
+=== Extensions to MediaWiki markup ===
+
+On top of MediaWiki markup, [[GitHub Wiki|https://github.com/github/markup]] performs post-processing extending out-of-the-box MediaWiki capabilities. The following are the differences: 
+# Triple-backquote syntax for code blocks. Syntax highlighting could be done for [https://github.com/github/linguist/blob/master/lib/linguist/languages.yml a wide variety of programming languages]. Some of the languages actually used in the code snippets on this Wiki are:
+#* JSON
+#* XML
+#* HTML
+#* PLSQL
+#* PLpgSQL
+#* SQL (Transact-SQL is currently not supported)
+#* Cypher (currently not supported)
+#* TypeScript
+#* C#
+#* Java
+#* Bash
+# <code>[[Link Text|Full URL]]</code> syntax for external links.
+#* [ ] TODO report. This is the only acceptable syntax for external links in headings.
+# Embedding of images: <code>[[{full image URL}]]</code>. The URL must end in an image extension, e.g. <code>.png</code>.
+#* Alternatively you can embed by using a raw<code><img></code> tag.
+#* If you're embedding an image from a GitHub repo, drill down to the image, then copy/paste a <code>Download</code> link.
+#* Images are resized to the current content body width. You can tweak it by including custom width and/or height. Note that, unlike in Markdown, embedded images are not hyperlinked to the full image URL and you need to hyperlink separately.
+# [http://emoji-cheat-sheet.com Emoji]: e.g. <code>:bowtie:</code> = :bowtie:
+# Limited use of raw HTML. HTML is sanitized, removing things such as script tags, inline styles, and class or id attributes. See the [https://github.com/jch/html-pipeline/blob/master/lib/html/pipeline/sanitization_filter.rb sanitization filter] for the full whitelist.
+#* When you include content in raw HTML, (most of) regular Wiki markup is automatically ignored inside these tags.
+# Custom sidebar and footer which are rendered on every page.
+#* Sidebar and footer could be directory-specific. However, there seems to be a [https://github.com/isaacs/github/issues/941 bug with editing of them].
+#* [https://github.com/gollum/gollum/wiki#subpages Gollum's custom headers] are not supported.
+
+=== Differences from MediaWiki and Defects ===
+
+# You can use either page titles (e.g. <code>[[Database Tools]]</code>) or URL/file names (e.g. <code>[[Database-Tools]]</code>) in internal Wiki links.
+# Pure anchor links e.g. <code>[[#SQL Workbench/J]]</code> [https://github.com/isaacs/github/issues/936 are not supported]. Anchor links must include page: e.g. <code>[[Database Tools#SQL_WorkbenchJ]]</code>.
+# [https://github.com/isaacs/github/issues/937 Spaces in anchor names have to be replaced by underscores].
+# [https://github.com/isaacs/github/issues/938 Slashes], dashes, single quotes and parentheses in anchor names have to be omitted.
+# [https://github.com/isaacs/github/issues/1082 The double-quote character destroys tables]
+# MediaWiki Categories are not supported
+
+=== Conventions ===
+
+* Obsolete pages, information on completed projects and technologies no longer in active use by NETE should be moved to the Archive directory using Git. They still would show up in the list of all pages, but will be rendered with a custom Archive footer to highlight them as archived.
+* Important (as in mandatory) items are highlighted in '''bold'''
+* Variable parts are denoted in single braces. For example: <code>{project directory}</code> should be substituted by the actual project directory that is applicable to you.
+* Command line execution is denoted like this: <code>>command parameters</code>
+** If you include command inline and continue the sentence, you can denote it like this: <code>>command parameters<</code> in order to separate better from the rest of the sentence.
+* SQL execution is denoted like this: <code>SQL> SQL query</code> or <code>SQL> @script.sql</code>
+* User home (or user profile) directory is denoted like this: <code>~</code>. This usually means: <code>/Users/{My account name}</code> or <code>C:\Users\{My account name}</code>.
+* Reasons and explanations are written as sub-bullets in italics:
+** ''This helps to separate them from the main content.''
+* Tasks, TBD items, etc. are tagged in the beginning of the sentence with the following tags:
+** <code>[ ] FIXME</code> To do something: a high priority task to complete e.g. before the next release.
+** <code>[ ] TODO</code> To do something: a medium priority task.
+** <code>[ ] TBD</code> To do something: a low priority task.
+** If you use Markdown, these would render as read-only (non-clickable) task squares.
+** Completed tasks are removed from Wiki.
+
+=== User customizations ===
+
+Do you think that GitHub Wiki content bodies are too narrow and you have to scroll code samples horizontally?
+* [[GitHub toggle wiki sidebar|https://github.com/Mottie/GitHub-userscripts/wiki/GitHub-toggle-wiki-sidebar]] browser user script allows users to toggle hiding of Wiki sidebars and expanding content to the right.
+* [[GitHub Dark Script|https://github.com/StylishThemes/GitHub-Dark-Script]] browser user script allows users to toggle word-wrapping of triple-backquoted code blocks.
+
+[[https://render.bitstrips.com/v2/cpanel/321517cd-ff68-41a7-b0d1-e765680568a7-6d9f0b86-373a-47a6-95ac-8a9fa59f4c86-v1.png?transparent=1&palette=1&width=246&.png]]
