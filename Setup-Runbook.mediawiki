@@ -1,6 +1,7 @@
 == Oracle Cloud (OCI) ==
 
 # Add OCI users to the tenancy
+# Create compartment: <code>working</code>. Use this compartment for all created resources.
 # Create a VCN: Main Menu > Networking > Virtual Cloud Network > Start VCN Wizard
 # Create a bastion:
 #* CIDR block allowlist = <code>0.0.0.0/0</code>
