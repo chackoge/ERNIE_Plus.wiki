@@ -32,6 +32,8 @@
 * Increase <code>sudo</code> timeout: set <code>sudo sed --in-place --regexp-extended 's/(Defaults.*env_reset).*/\1,timestamp_timeout=60/' /etc/sudoers</code>
 ** The default is 5.
 * Create the core team group: <code>sudo groupadd devs</code>
+* Add this group to <code>/etc/sudoers</code>: <code>%devs	ALL=(ALL)	NOPASSWD: ALL</code>
+* Add users: <code>sudo adduser {user} --gid devs</code>
 * Add Oracle Linux 8 EPEL repo:
 ```Bash
 sudo tee /etc/yum.repos.d/ol8-epel.repo<<EOF
