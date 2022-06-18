@@ -60,3 +60,17 @@ sudo dnf config-manager --enable ol8_codeready_builder
 * Add attached block storage of 4 TB
 
 == Postgres ==
+
+== Python ==
+* <code> sudo dnf install python39 </code>
+* <code> aliasp3="python3.9" (the image came with 3.6) </code>
+* <code> p3 -m venv ~/myvenv </code>
+* <code> cd myvenv; source ./bin/activate </code>
+* <code> pip install --upgrade pip </code>
+* <code> pip install pandas </code>
+* <code> pip install networkit </code>
+* <code> pip install networkx </code>
+* <code>pip install plotly </code>
+* <code> pip install matplotlib </code>
+* <code> pip install pipreqs </code>
+* <code> pip freeze > requirements.txt </code>
