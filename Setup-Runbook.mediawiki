@@ -37,6 +37,11 @@
 * Create the core team group: <code>sudo groupadd devs</code>
 * Add this group to <code>/etc/sudoers</code>: <code>%devs	ALL=(ALL)	NOPASSWD: ALL</code>
 * Add users: <code>sudo adduser {user} --gid devs</code>
+* Enable additional repos:
+```Bash
+sudo dnf config-manager --enable ol8_developer_EPEL
+sudo dnf config-manager --enable ol8_codeready_builder
+```
 
 === Interactive Tools ===
 
