@@ -56,6 +56,19 @@ sudo dnf config-manager --enable ol8_codeready_builder
 * GNU Parallel: <code>sudo dnf install -y parallel</code>
 
 === Storage ===
+* Testing ability to add 1 TB of storage
+* Home -> Storage -> Block Volumes -> Create Block Volume
+* Select AD to match VM. Go with defaults
+* Home -> Compute -> Instances -> Attached Block Volumes
+* Click on attach Block Volumes 
+* Then click on the ellipsis to the fari right of the attached block volumes and execute iSCSI commands
+one after the other in the VM terminal to connect, e.g. 
+sudo iscsiadm -m node -o new -T iqn.2015-12.com.oracleiaas:a7faed3a-7b96-4297-a873-eea0e5b76191 -p 169.254.2.2:3260
+sudo iscsiadm -m node -o update -T iqn.2015-12.com.oracleiaas:a7faed3a-7b96-4297-a873-eea0e5b76191 -n node.startup -v automatic
+sudo iscsiadm -m node -T iqn.2015-12.com.oracleiaas:a7faed3a-7b96-4297-a873-eea0e5b76191 -p 169.254.2.2:3260 -l
+* The disk should show up if you use df -h
+* https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/addingstorage.htm
+* to be continued
 
 * Add attached block storage of 4 TB
 
