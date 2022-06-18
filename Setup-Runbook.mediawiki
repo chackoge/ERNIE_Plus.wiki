@@ -37,17 +37,6 @@
 * Create the core team group: <code>sudo groupadd devs</code>
 * Add this group to <code>/etc/sudoers</code>: <code>%devs	ALL=(ALL)	NOPASSWD: ALL</code>
 * Add users: <code>sudo adduser {user} --gid devs</code>
-* Add Oracle Linux 8 EPEL repo:
-```Bash
-sudo tee /etc/yum.repos.d/ol8-epel.repo<<EOF
-[ol8_developer_EPEL]
-name= Oracle Linux \$releasever EPEL (\$basearch)
-baseurl=https://yum.oracle.com/repo/OracleLinux/OL8/developer/EPEL/\$basearch/
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-oracle
-gpgcheck=1
-enabled=1
-EOF
-```
 
 === Interactive Tools ===
 
