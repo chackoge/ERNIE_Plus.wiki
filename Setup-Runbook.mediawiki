@@ -35,15 +35,15 @@
 
 == Bastion via CLI==
 # Install Oracle CLI <code>brew update && brew install oci-cli</code>
-# Edit this script with your user-specific information <br>
-bastion-ssh.sh
-<code> # Create a Bastion Session and output the ssh command (session must be fully created before ssh command will connect) <br>
-public_key_path=<insert> <br>
-bastion_ocid=<get from console and paste> <br>
-instance_ocid=<get from console and paste> <br>
-private_ip=<get from console and paste> <br>
-region=us-ashburn-1 <br>
-username=<userID> <br>
+# Edit this script with your user-specific information
+ bastion-ssh.sh
+ # Create a Bastion Session and output the ssh command (session must be fully created before ssh command will connect)
+ public_key_path=<insert>
+ bastion_ocid=<get from console and paste>
+ instance_ocid=<get from console and paste>
+ private_ip=<get from console and paste>
+ region=us-ashburn-1
+ username=<userID>
 
 oci bastion session create-managed-ssh \
     --bastion-id $bastion_ocid \
