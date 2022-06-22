@@ -45,7 +45,7 @@
  region=us-ashburn-1
  username=<userID>
 
-oci bastion session create-managed-ssh \
+ oci bastion session create-managed-ssh \
     --bastion-id $bastion_ocid \
     --target-resource-id $instance_ocid \
     --target-os-username $username \
@@ -53,16 +53,17 @@ oci bastion session create-managed-ssh \
     --session-ttl 10800 \
     --ssh-public-key-file $public_key_path > tmp_out.txt
 
-# Note that grep -P doesn't work on OSX
-# bastion_sess_ocid=`cat tmp_out.txt | grep -oP "ocid1.bastionsession[^\"]+"`
-# instead use
-bastion_sess_ocid=`cat tmp_out.txt | perl -nle'print $& while m{ocid1.bastionsession[^\"]+}g'`
+ # Note that grep -P doesn't work on OSX
+ # bastion_sess_ocid=`cat tmp_out.txt | grep -oP "ocid1.bastionsession[^\"]+"`
+ # instead use
+ bastion_sess_ocid=`cat tmp_out.txt | perl -nle'print $& while m{ocid1.bastionsession[^\"]+}g'`
 
-# Assumes private key is same path as public, with a shorter extension (e.g. '.key.pub' and '.key')
-private_key_path=`echo $public_key_path | awk '{print substr( $0, 1, length($0)-4 )}'`
+ # Assumes private key is same path as public, with a shorter extension (e.g. '.key.pub' and '.key')
+ private_key_path=`echo $public_key_path | awk '{print substr( $0, 1, length($0)-4 )}'`
 
-ssh_command="ssh -i ${private_key_path} -o ProxyCommand=\"ssh -i ${private_key_path} -W %h:%p -p 22 ${bastion_sess_ocid}@host.bastion.${region}.oci.oraclecloud.com\" -p 22 ${username}@${private_ip}"
-echo $ssh_command</code>
+ ssh_command="ssh -i ${private_key_path} -o ProxyCommand=\"ssh -i ${private_key_path} -W %h:%p -p 22 
+ ${bastion_sess_ocid}@host.bastion.${region}.oci.oraclecloud.com\" -p 22 ${username}@${private_ip}"
+ echo $ssh_command</code>
 
 == Configure Linux ==
 
