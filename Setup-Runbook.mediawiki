@@ -34,8 +34,9 @@
 #* <code>rsync</code> works using <code>-e "ssh -l $user -J $oci_bastion_host"</code> option
 
 == Bastion via CLI==
-# Install Oracle CLI <code>brew update && brew install oci-cli</code>
-# Edit this script with your user-specific information
+# Install Oracle CLI <code>brew update && brew install oci-cli
+</code>
+# Edit this script with your user-specific information <br>
 <code> bastion-ssh.sh
 # Create a Bastion Session and output the ssh command (session must be fully created before ssh command will connext)
 public_key_path=<insert>
