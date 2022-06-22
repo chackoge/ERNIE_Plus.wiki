@@ -65,6 +65,20 @@
  ${bastion_sess_ocid}@host.bastion.${region}.oci.oraclecloud.com\" -p 22 ${username}@${private_ip}"
  echo $ssh_command</code>
 
+You can generate api keys on teh console or via the CLI. The public key should be uploaded into
+the console. 
+
+Edit the <code>~/.oci/config</code> file.  
+<code>
+ [DEFAULT]
+ user=<get from console and paste>
+ fingerprint=<get from console and paste>
+ tenancy=<get from console and paste>
+ key_file=/Users/chackoge/.oci/oci_api_key.pem </code>
+
+Run <code>$ sh bastion-ssh.sh</code> This should generate
+a string that can be pasted into the command line. 
+ 
 == Configure Linux ==
 
 * Increase <code>sudo</code> timeout: set <code>sudo sed --in-place --regexp-extended 's/(Defaults.*env_reset).*/\1,timestamp_timeout=60/' /etc/sudoers</code>
