@@ -33,6 +33,37 @@
 #* OCI provides only private DNS, so a publicly available host has to be accessed by IP until you associate a hostname yourself: via <code>/etc/hosts</code>, configuring your own DNS records or using a Dynamic DNS third-party service.
 #* <code>rsync</code> works using <code>-e "ssh -l $user -J $oci_bastion_host"</code> option
 
+== Bastion via CLI==
+# Install Oracle CLI <code>brew update && brew install oci-cli</code>
+# Edit this script with your user-specific information
+<code> bastion-ssh.sh
+# Create a Bastion Session and output the ssh command (session must be fully created before ssh command will connext)
+public_key_path=<insert>
+bastion_ocid=<get from console and paste>
+instance_ocid=<get from console and paste>
+private_ip=<get from console and paste>
+region=us-ashburn-1
+username=<userID>
+
+oci bastion session create-managed-ssh \
+    --bastion-id $bastion_ocid \
+    --target-resource-id $instance_ocid \
+    --target-os-username $username \
+    --target-port 22 \
+    --session-ttl 10800 \
+    --ssh-public-key-file $public_key_path > tmp_out.txt
+
+# Note that grep -P doesn't work on OSX
+# bastion_sess_ocid=`cat tmp_out.txt | grep -oP "ocid1.bastionsession[^\"]+"`
+# instead use
+bastion_sess_ocid=`cat tmp_out.txt | perl -nle'print $& while m{ocid1.bastionsession[^\"]+}g'`
+
+# Assumes private key is same path as public, with a shorter extension (e.g. '.key.pub' and '.key')
+private_key_path=`echo $public_key_path | awk '{print substr( $0, 1, length($0)-4 )}'`
+
+ssh_command="ssh -i ${private_key_path} -o ProxyCommand=\"ssh -i ${private_key_path} -W %h:%p -p 22 ${bastion_sess_ocid}@host.bastion.${region}.oci.oraclecloud.com\" -p 22 ${username}@${private_ip}"
+echo $ssh_command</code>
+
 == Configure Linux ==
 
 * Increase <code>sudo</code> timeout: set <code>sudo sed --in-place --regexp-extended 's/(Defaults.*env_reset).*/\1,timestamp_timeout=60/' /etc/sudoers</code>
