@@ -296,7 +296,7 @@ CREATE TABLESPACE open_citations_tbs LOCATION '/mnt/data-test/pgsql/temp_tbs';
 ** No one can be connected to the database
 ** Changing the default DB tablespace would physically move all tables and indexes in the database's old default tablespace to the new tablespace.
 ```SQL
-psql v ON_ERROR_STOP=on --echo-all -d postgres <<HEREDOC
+psql -v ON_ERROR_STOP=on --echo-all -d postgres <<HEREDOC
 ALTER DATABASE ernieplus SET TABLESPACE user_tbs;
 ALTER SYSTEM SET temp_tablespaces = temp_tbs;
 HEREDOC
