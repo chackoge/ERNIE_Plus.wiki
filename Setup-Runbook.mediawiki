@@ -34,6 +34,7 @@
 #* <code>rsync</code> works using <code>-e "ssh -l $user -J $oci_bastion_host"</code> option
 
 == Bastion via CLI==
+
 # Install Oracle CLI <code>brew update && brew install oci-cli</code>
 # Edit this script with your user-specific information
  bastion-ssh.sh
@@ -94,8 +95,9 @@ sudo dnf config-manager --enable ol8_codeready_builder
 
 === Interactive Tools ===
 
+* 7-Zip: <code>sudo dnf install -y p7zip</code>
 * <code>Midnight Commander</code>, an Orthodox File Manager (OFM): <code>sudo dnf install -y mc</code>
-** [ ] TODO report. ''v4.8.19 is the latest available in the system repos. Newer version binaries are not available yet for the RHEL 8 family.''
+** [ ] TODO report. ''v4.8.19 is the latest available in the system repos. Newer version binaries are not available yet for the Red Hat 8 family.''
 * <code>glances</code>, advanced <code>top</code>-like server resource stats: <code>sudo dnf install -y glances</code>
 
 === Script Tools ===
