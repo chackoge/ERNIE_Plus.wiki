@@ -247,7 +247,7 @@ ALTER SYSTEM SET max_wal_size = '2 GB';
 --endregion
 ```
 
-==== Create user accounts and the main database ====
+=== Create user accounts and the main database ===
 
 ```PLpqSQL
 ## For developers and yourself ##
@@ -261,8 +261,19 @@ CREATE DATABASE ernieplus OWNER chackoge;
 REVOKE CREATE ON SCHEMA public FROM public;
 ```
 * Restart Postgres: <code>sudo systemctl restart postgresql-14</code>
+* Set Postgres defaults for all users:
+```Bash
+{ cat <<'HEREDOC'
+#!/usr/bin/env bash
+export PGDATA=/var/lib/pgsql/14/data
 
-==== Set up Tablespaces ====
+## Connection Defaults ##
+export PGDATABASE=ernieplus
+HEREDOC
+} | sudo tee /etc/profile.d/postgres_defaults.sh
+```
+
+=== Set up Tablespaces ===
 
 Allocate hard drive space and create tablespaces. See [[Database Recipes#Server Performance Tuning|tips below]].
 
@@ -289,19 +300,6 @@ psql v ON_ERROR_STOP=on --echo-all -d postgres <<HEREDOC
 ALTER DATABASE ernieplus SET TABLESPACE user_tbs;
 ALTER SYSTEM SET temp_tablespaces = temp_tbs;
 HEREDOC
-```
-
-==== Set Postgres defaults for all users ====
-
-```Bash
-{ cat <<'HEREDOC'
-#!/usr/bin/env bash
-export PGDATA=/var/lib/pgsql/14/data
-
-## Connection Defaults ##
-export PGDATABASE={main DB}
-HEREDOC
-} | sudo tee /etc/profile.d/postgres_defaults.sh
 ```
 
 == Python ==
