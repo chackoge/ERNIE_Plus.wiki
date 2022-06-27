@@ -102,7 +102,7 @@ sudo dnf config-manager --enable ol8_codeready_builder
 
 === Script Tools ===
 
-* [ ] TODO package is not available: report. PCRE grep: <code>sudo dnf install -y pcre-tools</code>
+* PCRE2 grep: <code>sudo dnf install -y pcre2-tools</code>
 * GNU Parallel: <code>sudo dnf install -y parallel</code>
 
 === Storage ===
