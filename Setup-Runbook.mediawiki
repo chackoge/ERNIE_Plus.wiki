@@ -34,7 +34,7 @@ Make sure your SSH private/public key pair are in <code>~/.ssh/id_rsa</code> and
 Install OCI CLI:
 # Install Python 3.7+
 # <code>pip install oci-cli</code>
-# Login to [https://cloud.oracle.com/dashboard OCI] and go to your OCI Synched User: Profile > oracleidentitycloudservice/{user name}
+# Login to [https://cloud.oracle.com/dashboard OCI] and go to your OCI Synched User page: Profile > <code>oracleidentitycloudservice/{user name}</code>
 # API Keys > <code>Add API Key</code>
 #* Download the private key to <code>~/.oci/oci_api_key.pem</code>
 # {Generated API Key} > View Configuration file > copy it to <code>~/.oci/config</code>
@@ -43,7 +43,9 @@ Install OCI CLI:
 
 === Option 1 ===
 
-# Run <code>ssh-oci-bastion.sh {odesa Linux user}</code>. This would configure a jump host in <code>~/.ssh/config</code> and establish an SSH session to <code>odesa</code>
+* Run <code>ssh-oci-bastion.sh {odesa Linux user}</code>. This would configure a jump host in <code>~/.ssh/config</code> and establish an SSH session to <code>odesa</code>.
+** The bastion session lasts up to 3 hours
+** Since SSH is configured with an appropriate jump host at the SSH client level, you can transparently SSH and SFTP while the bastion session lasts, e.g. <code>ssh dk@10.0.1.88</code>
 
 === Option 2 ===
 
