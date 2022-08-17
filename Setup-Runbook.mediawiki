@@ -31,7 +31,7 @@ Make sure your SSH private/public key pair are in <code>~/.ssh/id_rsa</code> and
 ** [ ] TODO report. The SSH agent is not working with this setup as of 1Password 8.7.1.
 * (Mac) Using OpenSSH via homebrew turned out to be problematic. <code>/usr/bin/ssh</code> (OS-supplied) worked.
 
-Install Oracle CLI:
+Install OCI CLI:
 # Install Python 3.7+
 # <code>pip install oci-cli</code>
 # Login to [https://cloud.oracle.com/dashboard OCI] and go to your OCI Synched User: Profile > oracleidentitycloudservice/{user name}
