@@ -9,7 +9,7 @@
 == Linux VM ==
 
 # Select Oracle Linux image
-# `Ashburn AD2` Availability Domain
+# <code>Ashburn AD2</code> Availability Domain
 # Select shape:
 #* Virtual Machine
 #* AMD
