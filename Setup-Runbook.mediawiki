@@ -16,7 +16,7 @@
 #* Customize: 64 CPU cores, 128 GB VM
 # Networking > select the VCN and the private subnet
 # Add an SSH public key for the initial <code>opc</code> user
-#* This is technically not needed for bastion sessions: they would propagate their own key
+#* ''This would serve as a backup way to access the server. It is not needed for user bastion sessions: they would use the user's public key on the SSH client.''
 # Wait until the VM is created. Enable Bastion in plug-ins.
 
 == User Onboarding ==
