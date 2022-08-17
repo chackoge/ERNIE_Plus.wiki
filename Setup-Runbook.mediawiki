@@ -35,9 +35,9 @@ Install OCI CLI:
 # Install Python 3.7+
 # <code>pip install oci-cli</code>
 # Login to [https://cloud.oracle.com/dashboard OCI] and go to your OCI Synched User: Profile > oracleidentitycloudservice/{user name}
-# <code>Add API Key</code>
+# API Keys > <code>Add API Key</code>
 #* Download the private key to <code>~/.oci/oci_api_key.pem</code>
-# {Generated API Key} > View Configuration file > it copy to <code>~/.oci/config</code>:
+# {Generated API Key} > View Configuration file > copy it to <code>~/.oci/config</code>
 # Set the following line in the config: <code>key_file=~/.oci/oci_api_key.pem</code>
 # <code>chmod go-rwx ~/.oci/*</code>
 
