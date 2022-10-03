@@ -120,6 +120,7 @@ sudo dnf config-manager --enable ol8_codeready_builder
 * 7-Zip: <code>sudo dnf install -y p7zip</code>
 * <code>Midnight Commander</code>, an Orthodox File Manager (OFM): <code>sudo dnf install -y mc</code>
 ** [ ] TODO report. ''v4.8.19 is the latest available in the system repos. Newer version binaries are not available yet for the Red Hat 8 family.''
+** Keyboard shortcuts for the later v4.8.27+ versions [https://midnight-commander.org/ticket/4375 are not compatible with earlier versions]
 * <code>glances</code>, advanced <code>top</code>-like server resource stats: <code>sudo dnf install -y glances</code>
 
 === Script Tools ===
