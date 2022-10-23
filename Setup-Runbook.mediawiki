@@ -352,14 +352,6 @@ sudo curl --output /etc/yum.repos.d/jenkins.repo http://pkg.jenkins-ci.org/redha
 sudo rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io.key
 ```
 </li>
-<li>(Optional) If you want to switch to the latest (weekly) Jenkins version, later on, you can switch the repo and then do the next step:
-```Bash
-sudo curl --output /etc/yum.repos.d/jenkins.repo http://pkg.jenkins-ci.org/redhat/jenkins.repo
-sudo rpm --import https://pkg.jenkins.io/redhat/jenkins.io.key
-# Clean YUM caches
-sudo yum clean all --verbose
-```
-</li>
 <li>Install:
 ```Bash
 sudo dnf install -y java-11-openjdk fontconfig jenkins
@@ -383,19 +375,15 @@ HEREDOC
 <li>Set service options: <code>sudo systemctl edit jenkins</code>:
 # ''Earlier version of Jenkins used System V <code>init</code> and <code>/etc/sysconfig/jenkins</code>. [https://www.jenkins.io/blog/2022/03/25/systemd-migration/ This file is not used anymore] and custom settings there are migrated to systemd <code>override.conf</code> during jenkins 2.332.1+ LTS package installation.''
 # Create the <code>[Service]</code> section for all the settings below
-# Jenkins uses <code>JENKINS_HOME</code> directory to store all files, workspaces and jobs. Make sure you have enough free disk space. If you need to relocate Jenkins Home:
-#* Wait until all jobs are finished and shut down Jenkins: <code>sudo systemctl stop jenkins</code>
-#* <code>sudo su -s /bin/bash jenkins</code>
-#* <code>mv {old home dir}/* {new home dir}</code>
-# Set <code>Environment="JENKINS_HOME={home dir}"</code> and <code>WorkingDirectory={home dir}</code>
-# Jenkins requires JRE 11. If you have another JRE as a system default JRE, Jenkins would not start. To configure specific JRE, set e.g. <code>Environment="JENKINS_JAVA_CMD=/etc/alternatives/jre_11/bin/java"</code>.
-# Set <code>-Djava.io.tmpdir=$JENKINS_HOME/tmp/</code> in <code>JENKINS_JAVA_OPTIONS</code>, e.g. <code>Environment="JAVA_OPTS=-Djava.awt.headless=true -Djava.io.tmpdir={home dir}/tmp/"</code>
+# Set <code>Environment="JENKINS_HOME=/data1/jenkins"</code> and <code>WorkingDirectory=/data1/jenkins</code>
+# Jenkins requires JRE 11. Set <code>Environment="JENKINS_JAVA_CMD=/etc/alternatives/jre_11/bin/java"</code>.
+# Set <code>Environment="JAVA_OPTS=-Djava.awt.headless=true -Djava.io.tmpdir=/data1/jenkins/tmp/"</code>
 #* ''This is to avoid a JNA error after machine restart: [https://support.cloudbees.com/hc/en-us/articles/215281717-Jenkins-fails-to-start-with-JNA-error Jenkins fails to start with JNA error]''
 # Set non-root context URL: <code>Environment="JENKINS_OPTS=--prefix=/jenkins"</code>
 #* ''This helps with configuring SSL/reverse proxies''
 # Change the Jenkins port: set <code>Environment="JENKINS_PORT={Jenkins port}"</code>
 </li>
-<li><code>sudo -u jenkins mkdir $JENKINS_HOME/tmp</code></li>
+<li><code>sudo -u jenkins mkdir /data1/jenkins/tmp</code></li>
 <li><code>sudo systemctl enable jenkins</code></li>
 <li><code>sudo systemctl start jenkins</code></li>
 <li>Check the service status: <code>sudo systemctl status jenkins</code></li> and the base URL: <code>curl -L http://localhost:{Jenkins port}/jenkins</code>
