@@ -463,7 +463,7 @@ Manage Jenkins > Configure System >
 * # of executors = 8
 * Restrict project naming = on
 ** Naming Strategy = Pattern:
-*** Name Pattern = <code>[A-Za-z0-9](-[A-Za-z0-9])*</code>
+*** Name Pattern = <code>[A-Za-z0-9]+(-[A-Za-z0-9]+)+</code>
 *** Description = <code>Follow job Naming Strategy: {Module}-{action}[-{option 1}][-{option 2}]. Examples: `OpenCitations-load`. Each word component consists of alphanumerics only. This convention can be changed in Configure System.</code>
 *** force existing = on
 * Jenkins Location > Jenkins URL = <code>http://localhost:4234/jenkins/</code>
