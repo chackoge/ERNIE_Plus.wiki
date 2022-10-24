@@ -338,6 +338,15 @@ ALTER SYSTEM SET temp_tablespaces = temp_tbs;
 HEREDOC
 ```
 
+=== Set up user access ===
+
+* Open the Postgres port on the host firewall:
+```Bash
+sudo firewall-cmd --permanent --add-service=postgresql
+sudo firewall-cmd --reload
+```
+* [https://docs.oracle.com/en-us/iaas/Content/Bastion/Tasks/connectingtosessions.htm#connectingtosessions Allow Network Access From the Bastion for the Postgres port]
+
 == Python ==
 
 * <code> sudo dnf install python39 </code>
