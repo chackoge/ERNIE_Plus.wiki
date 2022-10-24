@@ -115,7 +115,7 @@ sudo dnf config-manager --enable ol8_developer_EPEL
 sudo dnf config-manager --enable ol8_codeready_builder
 ```
 
-=== Interactive Tools ===
+=== Interactive tools ===
 
 * 7-Zip: <code>sudo dnf install -y p7zip</code>
 * <code>Midnight Commander</code>, an Orthodox File Manager (OFM): <code>sudo dnf install -y mc</code>
@@ -123,7 +123,7 @@ sudo dnf config-manager --enable ol8_codeready_builder
 ** Keyboard shortcuts for the later v4.8.27+ versions [https://midnight-commander.org/ticket/4375 are not compatible with earlier versions]
 * <code>glances</code>, advanced <code>top</code>-like server resource stats: <code>sudo dnf install -y glances</code>
 
-=== Script Tools ===
+=== Script tools ===
 
 * PCRE2 grep: <code>sudo dnf install -y pcre2-tools</code>
 * GNU Parallel: <code>sudo dnf install -y parallel</code>
@@ -189,7 +189,7 @@ sudo systemctl enable postgresql-14
 sudo systemctl start postgresql-14
 ```
 
-=== Initial Configuration ===
+=== Initial configuration ===
 
 The configuration below is tuned for 32GB RAM.
 
@@ -311,7 +311,7 @@ HEREDOC
 } | sudo tee /etc/profile.d/postgres_defaults.sh
 ```
 
-=== Set up Tablespaces ===
+=== Set up tablespaces ===
 
 Allocate hard drive space and create tablespaces. See [[Database Recipes#Server Performance Tuning|tips below]].
 
