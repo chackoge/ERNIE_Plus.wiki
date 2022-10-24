@@ -455,3 +455,125 @@ Ordered by the most useful first. Plug-ins available during the initial setup ar
 
 * [https://plugins.jenkins.io/simple-theme-plugin Simple Theme]: Jenkins styling
 * [https://plugins.jenkins.io/gravatar Gravatar]: Gravatar icons for users
+
+
+=== Configure global settings ===
+
+Manage Jenkins > Configure System >
+* # of executors = 8
+* Restrict project naming = on
+** Naming Strategy = Pattern:
+*** Name Pattern = <code>[A-Za-z0-9](-[A-Za-z0-9])*</code>
+*** Description = <code>Follow job Naming Strategy: {Module}-{action}[-{option 1}][-{option 2}]. Examples: `OpenCitations-load`. Each word component consists of alphanumerics only. This convention can be changed in Configure System.</code>
+*** force existing = on
+* Jenkins Location > Jenkins URL = <code>http://localhost:4234/jenkins/</code>
+
+==== Plugin-specific configuration ====
+
+In Manage Jenkins > 
+
+===== ANSI Color =====
+
+System Configuration > Configure System >
+* Brackets Dark: set the following colors (both in the color pair) >
+** Black: <code>#1d1f21</code>
+** Red: <code>#dc322f</code>
+** Green: <code>#85a300</code>
+** Yellow: <code>#d89333</code>
+** Blue: <code>#0050A0</code>
+** Magenta: <code>#b77fdb</code>
+** Cyan <code>#6c9ef8</code>
+** White: <code>#dddddd</code>
+
+===== Simple Theme ===== 
+
+System Configuration > Configure System > Theme >
+*# Extra CSS:
+```CSS
+.console-output, #description > div:first-child {
+  font-family: Source Code Pro Medium,Courier New,Menlo,Courier,monospace!important;
+  background: #1d1f21;
+  color: #dddddd!important;
+}
+
+span.timestamp {
+  color: #6c9ef8;
+}
+```
+
+===== Timestamper =====
+
+System Configuration > Configure System >
+* System clock time format = <code>yyyy-MM-dd HH:mm:ss' '</code>
+* Elapsed time format = <code>H:mm:ss.S' '</code>
+
+===== Next Executions =====
+
+System Configuration > Configure System >
+* Date format = <code>yyyy-MM-dd 'at' HH:mm z</code>
+
+===== Git plugin ===== 
+
+System Configuration > Configure System >
+* Global Config user.name Value = {arbitrary name to identify project server}
+* Global Config user.email = {arbitrary email to identify project server}
+* ''global user.* properties are used to configure git client globally and would take effect for all git CLI commit/push operations''
+
+===== Slack Notification =====
+
+* Follow [https://plugins.jenkins.io/slack/ Slack Notification docs]
+
+===== Scriptler =====
+
+Useful scripts:
+* Bulk Delete Builds
+** Description: <code>Delete the builds of the first matching job for the range of possible build numbers (e.g `1-3,5,7-9`)</code>
+** Parameters: <code>JOB_SUBSTRING_REGEX</code>, <code>BUILD_RANGE</code>
+** Script:
+```Groovy
+import jenkins.model.Jenkins
+import hudson.model.Fingerprint.RangeSet
+
+def job = Jenkins.instance.allItems.find { it.name =~ ~"${JOB_SUBSTRING_REGEX}" }
+if (job) {
+  println "Deleting builds of ${job}"
+
+  def buildRange = RangeSet.fromString(BUILD_RANGE, /*skipError:*/ false)
+  job.getBuilds(buildRange).each {
+    println "Deleting ${it}"
+    it.delete()
+  }
+  'Success'
+} else {
+  println 'No matching jobs found'
+}
+```
+* Grep console logs of job(s)
+** Description: <code>Use `.*string.*` to match and display an entire log line. TBD The Clickable Links Chrome extension is recommended in order to hyperlink plain text output.</code>
+** Parameters: <code>JOB_SUBSTRING_REGEX</code>, <code>LOG_SUBSTRING_REGEX</code>
+** Script:
+```Groovy
+import jenkins.model.Jenkins
+
+println "Searching for /$LOG_SUBSTRING_REGEX/ in /$JOB_SUBSTRING_REGEX/ job builds..."
+def i = 0
+Jenkins.instance.allItems.findAll { job -> job.name =~ ~"$JOB_SUBSTRING_REGEX" }.each {
+  it.builds.each {
+    def match = it.log.find(~"$LOG_SUBSTRING_REGEX")
+    if (match) {
+      println "#${++i}. Found `${match}` in ${it} (${it.absoluteUrl}console)"
+    }
+  }
+}
+if (i == 0)
+  println "Not found"
+return null
+```
+
+==== Email Notifications ====
+
+If you have to use email in addition to Slack then an SMTP server needs to be configured in Jenkins. Potential options:
+* [[NIH-Email-and-Office-365#SMTP_Servers_for_Systems|NIH intranet servers]]
+* <code>smtp.office365.com</code> with <code>Use SSL = true</code> and SMTP authentication
+* <code>smtp.gmail.com</code> with <code>Use SSL = true</code> and SMTP authentication
+** YMMV. This server proved to be very unreliable in practice.
