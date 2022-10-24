@@ -353,8 +353,8 @@ HEREDOC
 * <code> pip install pipreqs </code>
 * <code> pip freeze > requirements.txt </code>
 
-
 == Jenkins ==
+=== Installation ===
 
 <ol>
 <li>Add the Jenkins LTS repo:
@@ -407,10 +407,37 @@ sudo firewall-cmd --permanent --add-service=jenkins
 sudo firewall-cmd --reload
 ```
 </li>
-<li>[https://docs.oracle.com/en-us/iaas/Content/Bastion/Tasks/connectingtosessions.htm#connectingtosessions Allow Network Access From the Bastion for the selected port]</li>
+<li>[https://docs.oracle.com/en-us/iaas/Content/Bastion/Tasks/connectingtosessions.htm#connectingtosessions Allow Network Access From the Bastion for the Jenkins port]</li>
 </ol>
 
 * More info:
 ** [https://www.jenkins.io/doc/book/installing/linux/#red-hat-centos User Handbook > Installing Jenkins > Linux > Red Hat / CentOS]
 ** [https://docs.cloudbees.com/docs/cloudbees-ci-kb/latest/best-practices/prepare-jenkins-for-support CloudBees: Prepare Jenkins for Support]
 
+=== Plug-ins ===
+==== Recommended ====
+
+Ordered by the most useful first. Plug-ins available during the initial setup are marked as (i).
+# (i) [https://plugins.jenkins.io/credentials-binding Credentials Binding]: can inject Jenkins-managed credentials into a build environment and mask the credential values in the job console output
+# [https://plugins.jenkins.io/jobConfigHistory Job Configuration History]: Keeps track and backups of changes in job configurations including a recycle bin for deleted jobs.
+#* Known issues:
+#*# [https://issues.jenkins.io/browse/JENKINS-67808 Restore project button does not appear for subfolders]. A workaround:
+#*#* Dump the last config of a deleted job from the Job Configuration History into <code>{JENKINS_HOME}/jobs/[folder/.../jobs/]{job name}/config.xml</code> then Manage Jenkins > Reload Configuration from Disk.
+# [https://plugins.jenkins.io/slack Slack Notification]: sends build notifications to Slack. It has rich configuration options: can send notifications on each build start and completion, not only on failed and fixed builds like for emails.
+#* Known issues:
+#*# [https://issues.jenkins-ci.org/browse/JENKINS-36540 "Back to normal" times reported in Slack notifications don't make much sense]
+# (i) [https://plugins.jenkins.io/email-ext Email Extension]: replacement of built-in email notifications enabling to send custom email notifications including using dynamic variables and generated files. This plug-in can replace custom email notification code with configuration. 
+# [https://plugins.jenkins.io/next-executions next-executions]: adds a widget in the sidebar with the next build date for all the scheduled projects. It also creates a column definition.
+#* Known issues:
+#*# [https://issues.jenkins-ci.org/browse/JENKINS-48580 time format does not honor <code>org.apache.commons.jelly.tags.fmt.timeZone</code>]. Note that <code>-Duser.timezone=America/New_York</code> works fine.
+# (i) [https://plugins.jenkins.io/timestamper Timestamper]: adds timestamps to the Console Output allowing to profile builds and see bottlenecks
+# [https://plugins.jenkins.io/plugin-usage-plugin Plugin Usage]
+# (i) [https://plugins.jenkins.io/build-timeout Build Timeout]: Terminate a build if it's taking too long
+# [https://plugins.jenkins.io/scriptler Scriptler]: Jenkins Groovy scripts manager
+# [https://plugins.jenkins.io/ansicolor AnsiColor]: enables ANSI escape sequences, including color, in Console Output.
+
+==== For specific needs / technology stack ====
+
+* (i) [https://plugins.jenkins.io/git Git client]
+** [https://plugins.jenkins.io/github-pullrequest GitHub Integration]
+* (i) [https://wiki.jenkins-ci.org/display/JENKINS/Throttle+Concurrent+Builds+Plugin Throttle Concurrent Builds]: Limiting concurrent builds running per a group of jobs. Individual jobs are limited by default by Jenkins unless <code>Execute concurrent builds if necessary</code> = on.
