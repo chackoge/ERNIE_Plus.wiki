@@ -526,10 +526,10 @@ System Configuration > Configure System >
 ===== Scriptler =====
 
 Useful scripts:
-* Bulk Delete Builds
-** Description: <code>Delete the builds of the first matching job for the range of possible build numbers (e.g `1-3,5,7-9`)</code>
-** Parameters: <code>JOB_SUBSTRING_REGEX</code>, <code>BUILD_RANGE</code>
-** Script:
+<ol>
+<li>Id=Name: <code>Bulk Delete Builds</code>
+* Comment: <code>Delete the builds of the first matching job for the range of possible build numbers (e.g `1-3,5,7-9`)</code>
+* Script:
 ```Groovy
 import jenkins.model.Jenkins
 import hudson.model.Fingerprint.RangeSet
@@ -548,10 +548,11 @@ if (job) {
   println 'No matching jobs found'
 }
 ```
-* Grep console logs of job(s)
-** Description: <code>Use `.*string.*` to match and display an entire log line. TBD The Clickable Links Chrome extension is recommended in order to hyperlink plain text output.</code>
-** Parameters: <code>JOB_SUBSTRING_REGEX</code>, <code>LOG_SUBSTRING_REGEX</code>
-** Script:
+* Edit > Define script parameters: <code>JOB_SUBSTRING_REGEX</code>, <code>BUILD_RANGE</code>
+</li>
+<li>Id=Name: <code>Grep console logs of job(s)</code>
+* Comment: <code>Use `.*string.*` to match and display an entire log line. TBD The Clickable Links Chrome extension is recommended in order to hyperlink plain text output.</code>
+* Script:
 ```Groovy
 import jenkins.model.Jenkins
 
@@ -569,3 +570,6 @@ if (i == 0)
   println "Not found"
 return null
 ```
+* Edit > Define script parameters: <code>JOB_SUBSTRING_REGEX</code>, <code>LOG_SUBSTRING_REGEX</code>
+</li>
+</ol>
