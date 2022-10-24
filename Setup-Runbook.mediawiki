@@ -569,11 +569,3 @@ if (i == 0)
   println "Not found"
 return null
 ```
-
-==== Email Notifications ====
-
-If you have to use email in addition to Slack then an SMTP server needs to be configured in Jenkins. Potential options:
-* [[NIH-Email-and-Office-365#SMTP_Servers_for_Systems|NIH intranet servers]]
-* <code>smtp.office365.com</code> with <code>Use SSL = true</code> and SMTP authentication
-* <code>smtp.gmail.com</code> with <code>Use SSL = true</code> and SMTP authentication
-** YMMV. This server proved to be very unreliable in practice.
