@@ -447,15 +447,17 @@ Ordered by the most useful first. Plug-ins available during the initial setup ar
 
 ==== For specific needs / technology stack ====
 
-* (i) [https://plugins.jenkins.io/git Git client]
-** [https://plugins.jenkins.io/github-pullrequest GitHub Integration]
+* (i) [https://plugins.jenkins.io/git Git]
+** [https://plugins.jenkins.io/github GitHub]:
+*** Create hyperlinks between your Jenkins projects and GitHub
+*** Trigger a job when you push to the repository.
+*** Report build status result back to GitHub as Commit Status
 * (i) [https://wiki.jenkins-ci.org/display/JENKINS/Throttle+Concurrent+Builds+Plugin Throttle Concurrent Builds]: Limiting concurrent builds running per a group of jobs. Individual jobs are limited by default by Jenkins unless <code>Execute concurrent builds if necessary</code> = on.
 
 ==== Styling ====
 
 * [https://plugins.jenkins.io/simple-theme-plugin Simple Theme]: Jenkins styling
 * [https://plugins.jenkins.io/gravatar Gravatar]: Gravatar icons for users
-
 
 === Configure global settings ===
 
