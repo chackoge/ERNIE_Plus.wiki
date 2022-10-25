@@ -468,6 +468,11 @@ Manage Jenkins > Configure System >
 *** Name Pattern = <code>[A-Za-z0-9]+(-[A-Za-z0-9]+)+</code>
 *** Description = <code>Follow job Naming Strategy: {Module}-{action}[-{option 1}][-{option 2}]. Examples: `OpenCitations-load`. Each word component consists of alphanumerics only. This convention can be changed in Configure System.</code>
 *** force existing = on
+* Global properties > Environment variables. Changes take effect immediately: no need to restart the service.
+** <code>PGDATABASE=ernieplus</code> for Postgres
+*** ''This eliminates the need to specify the DB for every <code>psql</code> invocation''
+** <code>PYTHONUNBUFFERED=1</code> for Python
+*** ''This eliminates the need to specify <code>-u</code> option for every <code>python</code> invocation''
 * Jenkins Location > Jenkins URL = <code>http://localhost:4234/jenkins/</code>
 
 ==== Plugin-specific configuration ====
@@ -575,3 +580,14 @@ return null
 * Edit > Define script parameters: <code>JOB_SUBSTRING_REGEX</code>, <code>LOG_SUBSTRING_REGEX</code>
 </li>
 </ol>
+
+==== Postgres ====
+
+Set up the <code>jenkins</code> Postgres user:
+```PLpgSQL
+CREATE USER jenkins;
+
+GRANT ALL ON ALL TABLES IN SCHEMA public TO jenkins;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO jenkins;
+GRANT ALL ON ALL ROUTINES IN SCHEMA public TO jenkins;
+```
