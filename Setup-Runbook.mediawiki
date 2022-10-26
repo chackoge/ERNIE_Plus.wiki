@@ -581,7 +581,7 @@ return null
 </li>
 </ol>
 
-==== Postgres ====
+==== Postgres access ====
 
 Set up the <code>jenkins</code> Postgres user:
 ```PLpgSQL
