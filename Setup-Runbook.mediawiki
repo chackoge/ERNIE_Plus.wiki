@@ -318,13 +318,13 @@ Allocate hard drive space and create tablespaces. See [[Database Recipes#Server 
 ```Bash
 sudo usermod -a -G devs postgres
 
-sudo -u postgres mkdir -p /data1/pgsql/data/user_data /data1/pgsql/data/temp_data /data1/pgsql/data/open_citations_data
+sudo -u postgres mkdir -p /data1/pgsql/data/user_data /data1/pgsql/data/temp_data /data2/pgsql/data/open_citations_data
 ```
 * Create tablespaces:
 ```SQL
 CREATE TABLESPACE user_tbs LOCATION '/data1/pgsql/data/user_data';
 CREATE TABLESPACE temp_tbs LOCATION '/data1/pgsql/data/temp_data';
-CREATE TABLESPACE open_citations_tbs LOCATION '/data1/pgsql/data/open_citations_data';
+CREATE TABLESPACE open_citations_tbs LOCATION '/data2/pgsql/data/open_citations_data';
 ```
 * Set default and temp tablespaces:
 ** Default tablespace (e.g. <code>user_tbs</code> below) must be created and empty
