@@ -595,7 +595,7 @@ GRANT devs TO jenkins;
 
 /*
 Some operations, e.g., changing tablespace, require object ownership or superuser permissions.
-In such cases, change the object ownership:
+In such cases, in order to run it in Jenkins, change the object ownership:
 */
 ALTER TABLE :table OWNER TO devs;
 ```
