@@ -130,25 +130,27 @@ sudo dnf config-manager --enable ol8_codeready_builder
 
 === Storage ===
 
-* Testing ability to add 1 TB of storage
-* Home -> Storage -> Block Volumes -> Create Block Volume
-* Select AD to match VM. Go with defaults
-* Home -> Compute -> Instances -> Attached Block Volumes
-* Click on attach Block Volumes 
-* Then click on the ellipsis to the far right of the attached block volumes and execute iSCSI commands
-one after the other in the VM terminal to connect, e.g. 
-```Bash
-sudo iscsiadm -m node -o new -T iqn.2015-12.com.oracleiaas:a7faed3a-7b96-4297-a873-eea0e5b76191 -p 169.254.2.2:3260
-sudo iscsiadm -m node -o update -T iqn.2015-12.com.oracleiaas:a7faed3a-7b96-4297-a873-eea0e5b76191 -n node.startup -v automatic
-sudo iscsiadm -m node -T iqn.2015-12.com.oracleiaas:a7faed3a-7b96-4297-a873-eea0e5b76191 -p 169.254.2.2:3260 -l
+Add 3 x 1 TB drives:
+* Home > Storage > Compartment = <code>working</code> > Block Volumes > Create Block Volume
+* Select Availability Domain = *-AD-2 ({VM's AD}). Leave other defaults.
+* Create Block Volume and wait until it becomes AVAILABLE
+* Home > Compute > Instances > odesa > Attached block volumes > Attach Block volume > Attach > wait until it becomes Attached
+* Volume menu (ellipsis on the right) > Copy iSCSI Connect commands
+* SSH and execute iSCSI Connect commands
+* Check that the new disk is attached: <code>sudo fdisk -l</code> and grab the device name, e.g. <code>/dev/sdd</code>
+* Format, e.g. <code>sudo mkfs -t ext3 /dev/sdd</code>
+* Mount, e.g.:
 ```
-
-* https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/addingstorage.htm
-* sudo mkfs -t ext3 /dev/sdb # example
-* sudo mkdir /mnt/data-test
-* sudo mount /dev/sdb /mnt/data-test
-* permanent mounting with /etc/fstab requires @dk's advice
-* he disk should show up if you use df -h
+sudo mkdir /data3
+sudo mount /dev/sdd /data3
+```
+* Check the mounted volume: <code>df -h</code>
+* Set group permissions, e.g.:
+```
+sudo chgrp devs /data3
+sudo chmod g+w /data3
+```
+* Permanently mount in <code>/etc/fstab</code> using [https://docs.oracle.com/en-us/iaas/Content/Block/References/fstaboptions.htm#Traditional_fstab_Options Traditional fstab Options]
 
 == Postgres ==
 === Install ===
