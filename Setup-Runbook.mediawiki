@@ -130,7 +130,7 @@ sudo dnf config-manager --enable ol8_codeready_builder
 
 === Storage ===
 
-Add 3 x 1 TB drives:
+Add three 1 TB disks. For each disk:
 * Home > Storage > Compartment = <code>working</code> > Block Volumes > Create Block Volume
 * Select Availability Domain = *-AD-2 ({VM's AD}). Leave other defaults.
 * Create Block Volume and wait until it becomes AVAILABLE
