@@ -139,8 +139,8 @@ Add 3 x 1 TB drives:
 * SSH and execute iSCSI Connect commands
 * Check that the new disk is attached: <code>sudo fdisk -l</code> and grab the device name, e.g. <code>/dev/sdd</code>
 * Format, e.g. <code>sudo mkfs -t ext3 /dev/sdd</code>
-* Create mount point, e.g.: <code>sudo mkdir /data3</code>
-* Add a permanent volume in <code>/etc/fstab</code> using [https://docs.oracle.com/en-us/iaas/Content/Block/References/fstaboptions.htm#Traditional_fstab_Options Traditional fstab Options], e.g.:
+* Create a mount point, e.g.: <code>sudo mkdir /data3</code>
+* Add a permanent mount in <code>/etc/fstab</code> using [https://docs.oracle.com/en-us/iaas/Content/Block/References/fstaboptions.htm#Traditional_fstab_Options Traditional fstab Options], e.g.:
 ```
 sudo blkid # Copy disk UUID
 sudoedit /etc/fstab
@@ -148,7 +148,7 @@ sudoedit /etc/fstab
 # Add line, e.g.
 UUID="xxxxx"	/data3	ext3	defaults,noatime,_netdev        0	2
 ```
-* Mount permanent volumes: <code>sudo mount -a</code>
+* Mount all permanent mounts: <code>sudo mount -a</code>
 * Check the mounted volumes: <code>df -h</code>
 * Set group ownership and permissions, e.g.:
 ```
