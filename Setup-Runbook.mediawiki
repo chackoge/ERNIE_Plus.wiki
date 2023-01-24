@@ -142,6 +142,7 @@ Add 3 x 1 TB drives:
 * Create mount point, e.g.: <code>sudo mkdir /data3</code>
 * Add a permanent volume in <code>/etc/fstab</code> using [https://docs.oracle.com/en-us/iaas/Content/Block/References/fstaboptions.htm#Traditional_fstab_Options Traditional fstab Options], e.g.:
 ```
+sudo blkid # Copy disk UUID
 sudoedit /etc/fstab
 
 # Add line, e.g.
@@ -149,11 +150,14 @@ UUID="xxxxx"	/data3	ext3	defaults,noatime,_netdev        0	2
 ```
 * Mount permanent volumes: <code>sudo mount -a</code>
 * Check the mounted volumes: <code>df -h</code>
-* Set group permissions, e.g.:
+* Set group ownership and permissions, e.g.:
 ```
 sudo chgrp devs /data3
 sudo chmod g+w /data3
 ```
+
+Docs: [https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/addingstorage.htm Adding a Block Volume].
+
 
 == Postgres ==
 === Install ===
