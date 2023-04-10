@@ -1,7 +1,8 @@
 == Oracle Cloud (OCI) ==
 
 # Login as a tenant admin to [https://cloud.oracle.com/dashboard OCI]
-# Create compartment: <code>working</code>. Use this compartment for all created resources.
+# Create compartment: <code>working</code>
+#* Select this compartment for all created resources below.
 # Create a VCN: Main Menu > Networking > Virtual Cloud Network > Start VCN Wizard
 # Create a bastion:
 #* CIDR block allowlist = <code>0.0.0.0/0</code>
