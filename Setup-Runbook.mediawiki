@@ -4,6 +4,7 @@
 # Create compartment: <code>working</code>
 #* Select this compartment for all created resources below.
 # Create a VCN: Main Menu > Networking > Virtual Cloud Network > Start VCN Wizard
+#* Create VCN with Internet Connectivity
 # Create a bastion:
 #* CIDR block allowlist = <code>0.0.0.0/0</code>
 
@@ -15,7 +16,7 @@
 #* Virtual Machine
 #* AMD
 #* Customize: 64 CPU cores, 128 GB VM
-# Networking > select the VCN and the private subnet
+# Networking > Select the VCN and the private subnet
 # Add an SSH public key for the initial <code>opc</code> user
 #* ''This would serve as a backup way to access the server. It is not needed for user bastion sessions: they would use the user's public key on the SSH client.''
 # Wait until the VM is created. Enable Bastion in plug-ins.
