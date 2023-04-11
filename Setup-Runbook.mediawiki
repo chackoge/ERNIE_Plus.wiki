@@ -3,20 +3,22 @@
 # Login as a tenant admin to [https://cloud.oracle.com/dashboard OCI]
 # Create compartment: <code>working</code>
 #* Select this compartment for all created resources below.
-# Create a VCN: Main Menu > Networking > Virtual Cloud Network > Start VCN Wizard
+# Create the <code>main</code> VCN: Main Menu > Networking > Virtual Cloud Network > Start VCN Wizard
 #* Create VCN with Internet Connectivity
 # Create a bastion:
 #* CIDR block allowlist = <code>0.0.0.0/0</code>
 
 == Linux VM ==
 
-# Select Oracle Linux image
-# <code>Ashburn AD2</code> Availability Domain
+# Create instance
+# <code>US-ASHBURN-AD-2</code> Availability Domain
+# Oracle Linux 8 image
 # Select shape:
 #* Virtual Machine
 #* AMD
-#* Customize: 64 CPU cores, 128 GB VM
-# Networking > Select the VCN and the private subnet
+#* 64 CPU cores, 128 GB VM
+#* Burstable = on, Baseline utilization per OCPU = 12.5%
+# Networking > VCN = main, Subnet = private
 # Add an SSH public key for the initial <code>opc</code> user
 #* ''This would serve as a backup way to access the server. It is not needed for user bastion sessions: they would use the user's public key on the SSH client.''
 # Wait until the VM is created. Enable Bastion in plug-ins.
