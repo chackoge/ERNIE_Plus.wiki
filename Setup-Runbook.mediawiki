@@ -25,12 +25,6 @@
 # Wait until the VM is created and running
 # Oracle Cloud Agent > Bastion plugin = Enable. Wait until it is running.
 
-== User Onboarding ==
-
-# Create a group: <code>sudo groupadd devs</code>
-# Linux user: <code>sudo adduser --gid devs {user}</code>
-# Add an OCI user to [https://cloud.oracle.com/identity/users?region=us-ashburn-1 the tenancy] in the <code>OCI Administrators</code> group. A user will receive an email allowing them to set a password.
-
 == SSH via the Bastion ==
 
 Make sure your SSH private/public key pair are in <code>~/.ssh/id_rsa</code> and <code>~/.ssh/id_rsa.pub</code>.
@@ -614,3 +608,8 @@ In such cases, in order to run it in Jenkins, change the object ownership:
 */
 ALTER TABLE :table OWNER TO devs;
 ```
+
+== User Onboarding ==
+
+# Linux user: <code>sudo adduser --gid devs {user}</code>
+# Add an OCI user to [https://cloud.oracle.com/identity/users?region=us-ashburn-1 the tenancy] in the <code>OCI Administrators</code> group. A user will receive an email allowing them to set a password.
