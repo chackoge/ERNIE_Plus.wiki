@@ -27,7 +27,8 @@
 
 == User Onboarding ==
 
-# Linux user: <code>sudo adduser --gid devs --groups wheel {user}</code>
+# Create a group: <code>sudo groupadd devs</code>
+# Linux user: <code>sudo adduser --gid devs {user}</code>
 # Add an OCI user to [https://cloud.oracle.com/identity/users?region=us-ashburn-1 the tenancy] in the <code>OCI Administrators</code> group. A user will receive an email allowing them to set a password.
 
 == SSH via the Bastion ==
