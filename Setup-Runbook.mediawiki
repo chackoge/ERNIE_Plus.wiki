@@ -23,7 +23,7 @@
 # Add an SSH public key for the initial <code>opc</code> user
 #* ''This would serve as a backup way to access the server. It is not needed for user bastion sessions: they would use the user's public key on the SSH client.''
 # Wait until the VM is created and running
-# Oracle Cloud Agent > Bastion plugin = Enable. Wait until it is enabled.
+# Oracle Cloud Agent > Bastion plugin = Enable. Wait until it is running.
 
 == User Onboarding ==
 
