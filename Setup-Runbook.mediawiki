@@ -12,8 +12,8 @@
 
 # Create instance
 # <code>US-ASHBURN-AD-2</code> Availability Domain
-# Oracle Linux 8 image
-# Select shape:
+# Leave Oracle Linux 8 image (default)
+# Change shape
 #* Virtual Machine
 #* AMD
 #* 64 CPU cores, 128 GB VM
