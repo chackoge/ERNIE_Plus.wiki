@@ -33,7 +33,7 @@
 == SSH via the Bastion ==
 
 Make sure your SSH private/public key pair are in <code>~/.ssh/id_rsa</code> and <code>~/.ssh/id_rsa.pub</code>.
-* (Mac) Alternatively you can move your keys to 1Password and set 1Password > Use the SSH agent = on.
+* (Mac) You can move your keys to 1Password and set Developer > Use the SSH agent = on.
 * (Mac) Using OpenSSH via homebrew turned out to be problematic. <code>/usr/bin/ssh</code> (OS-supplied) worked.
 
 Set up OCI CLI:
