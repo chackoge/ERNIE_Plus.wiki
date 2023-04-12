@@ -615,4 +615,5 @@ ALTER TABLE :table OWNER TO devs;
 
 == User Onboarding ==
 
+# An OCI user should be added to the OCI tenancy with the capability for API keys=Yes
 # Linux user: <code>sudo adduser --gid devs [--groups wheel] {user}</code>
