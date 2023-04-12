@@ -27,8 +27,8 @@
 
 == SSH via the Bastion ==
 
-Make sure your SSH private/public key pair are in <code>~/.ssh/id_rsa</code> and <code>~/.ssh/id_rsa.pub</code>.
-* (Mac) Alternatively, you can move your keys to 1Password and set Developer > Use the SSH agent = on.
+Make sure your SSH private/public key pair is in <code>~/.ssh/id_rsa</code> and <code>~/.ssh/id_rsa.pub</code>.
+* (Mac) Alternatively, you can move your private key to 1Password and set Developer > Use the SSH agent = on.
 * (Mac) Using OpenSSH via homebrew turned out to be problematic. <code>/usr/bin/ssh</code> (OS-supplied) worked.
 
 Set up OCI CLI:
@@ -45,10 +45,10 @@ Set up OCI CLI:
 
 * Download and set up the latest release of [https://github.com/DKroot/OCI_Scripts OCI Scripts] for the target host you need to log in to.
 * For the first login to the host:
-*# <code>ssh-oci-bastion.sh -n {Linux user}</code>: configures a jump host in <code>~/.ssh/config</code>.
+*# <code>ssh-oci-bastion.sh -n {Linux user}</code>: establishes a Bastion session and configures a jump host in <code>~/.ssh/config</code>.
 *# <code>ssh-copy-id -f {Linux user}@$OCI_INSTANCE</code>
 *# <code>ssh {Linux user}@$OCI_INSTANCE</code>
-* For subsequent logins: <code>ssh-oci-bastion.sh {Linux user}</code>. This would configure a jump host and ssh to the target host.
+* For subsequent logins: <code>ssh-oci-bastion.sh {Linux user}</code>. This would configure a jump host '''and''' ssh to the target host.
 ** The bastion session lasts up to 3 hours
 ** Since SSH is configured with an appropriate jump host at the SSH client level, you can transparently SSH and SFTP while the bastion session lasts.
 
@@ -84,7 +84,7 @@ Set up OCI CLI:
  ${bastion_sess_ocid}@host.bastion.${region}.oci.oraclecloud.com\" -p 22 ${username}@${private_ip}"
  echo $ssh_command</code>
 
-You can generate api keys on teh console or via the CLI. The public key should be uploaded into
+You can generate API keys on the console or via the CLI. The public key should be uploaded into
 the console. 
 
 Edit the <code>~/.oci/config</code> file.  
@@ -101,7 +101,7 @@ a string that can be pasted into the command line.
 === Option 3: Manual SSH via the Bastion ===
 
 # Go to the [https://cloud.oracle.com/security/bastion bastion2] in the <code>working</code> compartment.
-# Create a Managed SSH session for a Linux user using the required corresponding SSH public key. The bastion will propagate this key to that user's <code>authorized_keys</code> temporarily.
+# Create a Managed SSH session for a Linux user using the required corresponding SSH public key. The bastion will temporarily propagate this key to that user's <code>authorized_keys</code>.
 # Copy and paste a generated SSH command from the bastion session context menu
 #* The command can be actually much simplified to <code>ssh -J {bastion session host} {user}@{server private IP}</code>
 #* OCI provides only private DNS, so a publicly available host has to be accessed by IP until you associate a hostname yourself: via <code>/etc/hosts</code>, configuring your own DNS records or using a Dynamic DNS third-party service.
