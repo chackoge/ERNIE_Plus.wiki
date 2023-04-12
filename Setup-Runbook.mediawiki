@@ -41,11 +41,16 @@ Set up OCI CLI:
 # Set the following line in the config: <code>key_file=~/.oci/oci_api_key.pem</code>
 # <code>chmod go-rwx ~/.oci/*</code>
 
-=== Option 1 ===
+=== Option 1: OCI Scripts ===
 
-* Run <code>ssh-oci-bastion.sh {odesa Linux user}</code>. This would configure a jump host in <code>~/.ssh/config</code> and establish an SSH session to <code>odesa</code>.
+* Download and set up the latest release of [https://github.com/DKroot/OCI_Scripts OCI Scripts] for the target host you need to log in to.
+* For the first login to the host:
+*# <code>ssh-oci-bastion.sh -n {Linux user}</code>: configures a jump host in <code>~/.ssh/config</code>.
+*# <code>ssh-copy-id -f {Linux user}@$OCI_INSTANCE</code>
+*# <code>ssh {Linux user}@$OCI_INSTANCE</code>
+* For subsequent logins: <code>ssh-oci-bastion.sh {Linux user}</code>. This would configure a jump host and ssh to the target host.
 ** The bastion session lasts up to 3 hours
-** Since SSH is configured with an appropriate jump host at the SSH client level, you can transparently SSH and SFTP while the bastion session lasts, e.g., <code>ssh dk@10.0.1.88</code>.
+** Since SSH is configured with an appropriate jump host at the SSH client level, you can transparently SSH and SFTP while the bastion session lasts.
 
 === Option 2 ===
 
