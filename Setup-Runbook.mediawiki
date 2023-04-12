@@ -129,30 +129,30 @@ sudo dnf config-manager --enable ol8_codeready_builder
 
 === Storage ===
 
-Add three 1 TB disks. For each disk:
-* Home > Storage > Compartment = <code>working</code> > Block Volumes > Create Block Volume
-* Select Availability Domain = *-AD-2 ({VM's AD}). Leave other defaults.
+Add 3 x 1 TB disks. For each disk:
+* Home > Storage > Block Volumes > Create Block Volume > <code>vol{n}</code>
+* Select Availability Domain = *-AD-2 (= {VM's AD}). Leave other defaults.
 * Create Block Volume and wait until it becomes AVAILABLE
-* Home > Compute > Instances > odesa > Attached block volumes > Attach Block volume > Attach > wait until it becomes Attached
+* Home > Compute > Instances > {host} > Attached block volumes > Attach block volume > Attach > wait until it becomes Attached
 * Volume menu (ellipsis on the right) > Copy iSCSI Connect commands
-* SSH and execute iSCSI Connect commands
-* Check that the new disk is attached: <code>sudo fdisk -l</code> and grab the device name, e.g. <code>/dev/sdd</code>
-* Format, e.g. <code>sudo mkfs -t ext3 /dev/sdd</code>
-* Create a mount point, e.g.: <code>sudo mkdir /data3</code>
+* Execute iSCSI Connect commands on the host
+* Check that the new disk is attached: <code>sudo fdisk -l</code> and grab the device name, e.g. <code>/dev/sdb</code>
+* Format, e.g. <code>sudo mkfs -t ext3 /dev/sdb</code>
+* Create a mount point, e.g.: <code>sudo mkdir /data1</code>
 * Add a permanent mount in <code>/etc/fstab</code> using [https://docs.oracle.com/en-us/iaas/Content/Block/References/fstaboptions.htm#Traditional_fstab_Options Traditional fstab Options], e.g.:
 ```
 sudo blkid # Copy disk UUID
 sudoedit /etc/fstab
 
 # Add line, e.g.
-UUID="xxxxx"	/data3	ext3	defaults,noatime,_netdev        0	2
+UUID="xxxxx"	/data1	ext3	defaults,noatime,_netdev        0	2
 ```
 * Mount all permanent mounts: <code>sudo mount -a</code>
 * Check the mounted volumes: <code>df -h</code>
 * Set group ownership and permissions, e.g.:
 ```
-sudo chgrp devs /data3
-sudo chmod g+w /data3
+sudo chgrp devs /data1
+sudo chmod g+w /data1
 ```
 
 Docs: [https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/addingstorage.htm Adding a Block Volume].
