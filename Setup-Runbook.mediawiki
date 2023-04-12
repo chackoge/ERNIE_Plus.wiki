@@ -41,7 +41,7 @@ Set up OCI CLI:
 # Set the following line in the config: <code>key_file=~/.oci/oci_api_key.pem</code>
 # <code>chmod go-rwx ~/.oci/*</code>
 
-=== Option 1: OCI Scripts ===
+=== Option 1: ssh-oci-bastion.sh ===
 
 * Download and set up the latest release of [https://github.com/DKroot/OCI_Scripts OCI Scripts] for the target host you need to log in to.
 * For the first login to the host:
