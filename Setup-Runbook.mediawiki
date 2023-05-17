@@ -27,7 +27,7 @@
 
 == SSH via the Bastion ==
 
-Make sure your SSH private/public key pair is in <code>~/.ssh/id_rsa</code> and <code>~/.ssh/id_rsa.pub</code>.
+Make sure your SSH private/public key pair is in <code>~/.ssh/</code>.
 * (Mac) Alternatively, you can move your private key to 1Password and set Developer > Use the SSH agent = on.
 * (Mac) Using OpenSSH via homebrew turned out to be problematic. <code>/usr/bin/ssh</code> (OS-supplied) worked.
 
@@ -44,13 +44,9 @@ Set up OCI CLI:
 === Option 1: ssh-oci-bastion.sh ===
 
 * Download and set up the latest release of [https://github.com/DKroot/OCI_Scripts OCI Scripts] for the target host you need to log in to.
-* For the first login to the host:
-*# <code>ssh-oci-bastion.sh -n {Linux user}</code>: establishes a Bastion session and configures a jump host in <code>~/.ssh/config</code>.
-*# <code>ssh-copy-id -f {Linux user}@$OCI_INSTANCE</code>
-*# <code>ssh {Linux user}@$OCI_INSTANCE</code>
-* For subsequent logins: <code>ssh-oci-bastion.sh {Linux user}</code>. This would configure a jump host '''and''' ssh to the target host.
+* <code>ssh-oci-bastion.sh {Linux user}</code>. This would configure a jump host '''and''' ssh to the target host.
 ** The bastion session lasts up to 3 hours
-** Since SSH is configured with an appropriate jump host at the SSH client level, you can transparently SSH and SFTP while the bastion session lasts.
+** Since SSH is configured with an appropriate jump host at the SSH client level, you can transparently SSH and SFTP while the bastion session lasts: <code>ssh {Linux user}@$OCI_INSTANCE</code>.
 
 === Option 2 ===
 
