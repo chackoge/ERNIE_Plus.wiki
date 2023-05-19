@@ -162,6 +162,7 @@ Docs: [https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/addingstorage.htm Ad
 == Postgres ==
 === Install ===
 
+# Remove all older Postgres packages along with their leaf dependencies: <code>sudo yum autoremove {package}</code>
 # Determine the latest available major version of Postgres, e.g. 15 and use it below.
 # Execute:
 ```Bash
