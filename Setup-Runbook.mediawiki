@@ -162,8 +162,11 @@ Docs: [https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/addingstorage.htm Ad
 == Postgres ==
 === Install ===
 
-* Execute: 
+# Determine the latest available major version of Postgres, e.g. 15 and use it below.
+# Execute:
 ```Bash
+PG_VER=15
+
 # Install the repository RPM:
 sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-8-x86_64/pgdg-redhat-repo-latest.noarch.rpm
 
@@ -171,30 +174,30 @@ sudo dnf install -y https://download.postgresql.org/pub/repos/yum/reporpms/EL-8-
 sudo dnf -qy module disable postgresql
 
 # Install PostgreSQL:
-sudo dnf install -y postgresql14-server postgresql14-contrib postgresql14-devel
+sudo dnf install -y postgresql$PG_VER-server postgresql$PG_VER-contrib postgresql$PG_VER-devel
+# Add postgres to the main user group
+sudo usermod -a -G devs postgres
 
 # `psql`, `pg_dump`, `pg_dumpall`, `pg_restore` are managed in `/usr/bin` via `alternatives`
 # Put additional Postgres utilities on the default root (sudo) PATH
-cd /usr/pgsql-14/bin
+cd /usr/pgsql-15/bin
 sudo ln -srnfv pg_ctl pg_config pgbench /usr/bin
 
 # Initialize the database and enable automatic start:
-sudo /usr/pgsql-14/bin/postgresql-14-setup initdb
+sudo /usr/pgsql-$PG_VER/bin/postgresql-$PG_VER-setup initdb
 
-# Move $PGDATA directory. By default, it's occupying valuable disk space in the root volume and may overrun it, e.g., by the expanded WAL.
+# Move $PGDATA directory. By default, it occupies valuable disk space in the root volume and may overrun it, e.g., by the expanded WAL.
 # Moving $PGDATA to <code>/data1/pgsql/data/</code>
 sudo -u postgres mkdir -p /data1/pgsql
-sudo -u postgres mv -v /var/lib/pgsql/14/data /data1/pgsql
-sudo systemctl edit postgres*
-# Copy and paste:
-#
-# [Service]
-## Location of the database directory
-# Environment=PGDATA=/data1/pgsql/data/
-#
+sudo -u postgres mv -v /var/lib/pgsql/$PG_VER/data /data1/pgsql
+sudo tee /etc/systemd/system/postgresql-$PG_VER.service.d/override.conf <<HEREDOC
+[Service]
+# Location of the database directory
+Environment=PGDATA=/data1/pgsql/data/
+HEREDOC
 
-sudo systemctl enable postgresql-14
-sudo systemctl start postgresql-14
+sudo systemctl enable postgresql-$PG_VER
+sudo systemctl start postgresql-$PG_VER
 ```
 
 === Initial configuration ===
