@@ -429,10 +429,8 @@ HEREDOC
 <li>Check the service status: <code>sudo systemctl status jenkins</code></li> and the base URL: <code>curl -L http://localhost:{Jenkins port}/jenkins</code>
 <li>Open a firewall for the selected port:
 ```Bash
-sudo firewall-cmd --permanent --new-service=jenkins
-sudo firewall-cmd --permanent --service=jenkins --set-description='Jenkins is an open source automation server written in Java.'
 sudo firewall-cmd --permanent --service=jenkins --add-port={Jenkins port}/tcp
-sudo firewall-cmd --permanent --add-service=jenkins
+sudo firewall-cmd --permanent --service=jenkins --remove-port=8080/tcp
 sudo firewall-cmd --reload
 ```
 </li>
