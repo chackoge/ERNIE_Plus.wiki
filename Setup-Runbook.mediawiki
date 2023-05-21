@@ -393,7 +393,7 @@ sudo rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io.key
 </li>
 <li>Install:
 ```Bash
-sudo dnf install -y java-11-openjdk fontconfig jenkins
+sudo dnf install -y java-11-openjdk jenkins
 sudo systemctl daemon-reload
 ```
 </li>
