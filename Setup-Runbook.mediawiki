@@ -422,7 +422,8 @@ HEREDOC
 #* ''This helps with configuring SSL/reverse proxies''
 # Change the Jenkins port: set <code>Environment="JENKINS_PORT={Jenkins port}"</code>
 </li>
-<li><code>sudo -u jenkins mkdir /data1/jenkins/tmp</code></li>
+<li>Add <code>jenkins</code> to the main user group <code>devs</code>: <code>sudo usermod -a -G devs jenkins</code></li>
+<li><code>sudo -u jenkins mkdir -p /data1/jenkins/tmp</code></li>
 <li><code>sudo systemctl enable jenkins</code></li>
 <li><code>sudo systemctl start jenkins</code></li>
 <li>Check the service status: <code>sudo systemctl status jenkins</code></li> and the base URL: <code>curl -L http://localhost:{Jenkins port}/jenkins</code>
