@@ -472,6 +472,7 @@ Ordered by the most useful first. Plug-ins available during the initial setup ar
 
 ==== Styling ====
 
+* [https://plugins.jenkins.io/dark-theme/ Dark Theme]
 * [https://plugins.jenkins.io/simple-theme-plugin Simple Theme]: Jenkins styling
 * [https://plugins.jenkins.io/gravatar Gravatar]: Gravatar icons for users
 
