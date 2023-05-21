@@ -7,7 +7,7 @@
 #* Create VCN with Internet Connectivity
 # Create a bastion:
 #* CIDR block allowlist = <code>0.0.0.0/0</code>
-# VCN private subnet > add an Ingress Rule > Source CIDR = {bastion IP}/32, TCP
+# VCN private subnet > add an Ingress Rule > Source CIDR = {bastion IP}/32, TCP, all ports, <code>Bastion traffic on all ports</code>
 
 == Linux VM ==
 
@@ -366,7 +366,6 @@ HEREDOC
 sudo firewall-cmd --permanent --add-service=postgresql
 sudo firewall-cmd --reload
 ```
-* [https://docs.oracle.com/en-us/iaas/Content/Bastion/Tasks/connectingtosessions.htm#allowing-network-access Allow Network Access From the Bastion for the Postgres port]
 * <code>sudo -u postgres nano $PGDATA/pg_hba.conf</code>. Set <code>host</code> authentication for all DBs as follows:
 ```
 # TCP/IP local connections: disabled to support login as system accounts over a tunnel
@@ -434,7 +433,6 @@ sudo firewall-cmd --permanent --service=jenkins --remove-port=8080/tcp
 sudo firewall-cmd --reload
 ```
 </li>
-<li>[https://docs.oracle.com/en-us/iaas/Content/Bastion/Tasks/connectingtosessions.htm#allowing-network-access Allow Network Access From the Bastion for the Jenkins port]</li>
 </ol>
 
 * More info:
