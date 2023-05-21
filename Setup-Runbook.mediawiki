@@ -160,18 +160,15 @@ Docs: [https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/addingstorage.htm Ad
 
 == Python ==
 
-* <code> sudo dnf install python39 </code>
-* <code> aliasp3="python3.9" (the image came with 3.6) </code>
-* <code> p3 -m venv ~/myvenv </code>
-* <code> cd myvenv; source ./bin/activate </code>
-* <code> pip install --upgrade pip </code>
-* <code> pip install pandas </code>
-* <code> pip install networkit </code>
-* <code> pip install networkx </code>
-* <code>pip install plotly </code>
-* <code> pip install matplotlib </code>
-* <code> pip install pipreqs </code>
-* <code> pip freeze > requirements.txt </code>
+```
+sudo dnf install python3
+alias p3="python3.9" #(the image came with 3.6)
+p3 -m venv ~/myvenv
+cd myvenv; source ./bin/activate
+pip install --upgrade pip
+pip install pandas networkit networkx plotly matplotlib pipreqs
+pip freeze > requirements.txt
+```
 
 == Postgres ==
 === Install ===
