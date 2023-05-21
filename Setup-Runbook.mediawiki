@@ -387,7 +387,7 @@ host    all             all             all                     scram-sha-256
 <ol>
 <li>Add the Jenkins LTS repo:
 ```Bash
-sudo curl --output /etc/yum.repos.d/jenkins.repo http://pkg.jenkins-ci.org/redhat-stable/jenkins.repo
+sudo curl --output /etc/yum.repos.d/jenkins.repo https://pkg.jenkins.io/redhat-stable/jenkins.repo
 sudo rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io.key
 ```
 </li>
