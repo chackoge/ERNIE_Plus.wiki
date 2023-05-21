@@ -158,6 +158,20 @@ sudo chmod g+w /data1
 
 Docs: [https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/addingstorage.htm Adding a Block Volume].
 
+== Python ==
+
+* <code> sudo dnf install python39 </code>
+* <code> aliasp3="python3.9" (the image came with 3.6) </code>
+* <code> p3 -m venv ~/myvenv </code>
+* <code> cd myvenv; source ./bin/activate </code>
+* <code> pip install --upgrade pip </code>
+* <code> pip install pandas </code>
+* <code> pip install networkit </code>
+* <code> pip install networkx </code>
+* <code>pip install plotly </code>
+* <code> pip install matplotlib </code>
+* <code> pip install pipreqs </code>
+* <code> pip freeze > requirements.txt </code>
 
 == Postgres ==
 === Install ===
@@ -176,7 +190,7 @@ sudo dnf -qy module disable postgresql
 
 # Install PostgreSQL:
 sudo dnf install -y postgresql$PG_VER-server postgresql$PG_VER-contrib postgresql$PG_VER-devel
-# Add postgres to the main user group
+# Add postgres to the main user group `devs`
 sudo usermod -a -G devs postgres
 
 # `psql`, `pg_dump`, `pg_dumpall`, `pg_restore` are managed in `/usr/bin` via `alternatives`
@@ -310,34 +324,32 @@ ALTER USER {user} WITH PASSWORD '{password}';
 CREATE DATABASE ernieplus OWNER chackoge;
 REVOKE CREATE ON SCHEMA public FROM public;
 ```
-* Restart Postgres: <code>sudo systemctl restart postgresql-14</code>
+* Restart Postgres: <code>sudo systemctl restart postgresql*</code>
 * Set Postgres defaults for all users:
 ```Bash
-{ cat <<'HEREDOC'
+sudo tee /etc/profile.d/postgres_defaults.sh <<'HEREDOC'
 #!/usr/bin/env bash
 export PGDATA=/data1/pgsql/data
 
 ## Connection Defaults ##
 export PGDATABASE=ernieplus
 HEREDOC
-} | sudo tee /etc/profile.d/postgres_defaults.sh
 ```
 
 === Set up tablespaces ===
 
 Allocate hard drive space and create tablespaces. See [[Database Recipes#Server Performance Tuning|tips below]].
 
-* Make sure that the Postgres service user (<code>postgres</code>) can read and write to the parent and the actual tablespace directories:
+* Make sure that the Postgres service user (<code>postgres</code>) can read and write to the parent and the actual tablespace directories
+* [https://postgrespro.com/list/thread-id/1861145 Create tablespace directories outside of <code>$PGADATA</code>]
 ```Bash
-sudo usermod -a -G devs postgres
-
-sudo -u postgres mkdir -p /data1/pgsql/data/user_data /data1/pgsql/data/temp_data /data2/pgsql/data/open_citations_data
+sudo -u postgres mkdir -p /data2/pgsql/data/user_data /data2/pgsql/data/temp_data /data3/pgsql/data/open_citations_data
 ```
 * Create tablespaces:
 ```SQL
-CREATE TABLESPACE user_tbs LOCATION '/data1/pgsql/data/user_data';
-CREATE TABLESPACE temp_tbs LOCATION '/data1/pgsql/data/temp_data';
-CREATE TABLESPACE open_citations_tbs LOCATION '/data2/pgsql/data/open_citations_data';
+CREATE TABLESPACE user_tbs LOCATION '/data2/pgsql/data/user_data';
+CREATE TABLESPACE temp_tbs LOCATION '/data2/pgsql/data/temp_data';
+CREATE TABLESPACE open_citations_tbs LOCATION '/data3/pgsql/data/open_citations_data';
 ```
 * Set default and temp tablespaces:
 ** Default tablespace (e.g. <code>user_tbs</code> below) must be created and empty
@@ -358,21 +370,6 @@ sudo firewall-cmd --permanent --add-service=postgresql
 sudo firewall-cmd --reload
 ```
 * [https://docs.oracle.com/en-us/iaas/Content/Bastion/Tasks/connectingtosessions.htm#connectingtosessions Allow Network Access From the Bastion for the Postgres port]
-
-== Python ==
-
-* <code> sudo dnf install python39 </code>
-* <code> aliasp3="python3.9" (the image came with 3.6) </code>
-* <code> p3 -m venv ~/myvenv </code>
-* <code> cd myvenv; source ./bin/activate </code>
-* <code> pip install --upgrade pip </code>
-* <code> pip install pandas </code>
-* <code> pip install networkit </code>
-* <code> pip install networkx </code>
-* <code>pip install plotly </code>
-* <code> pip install matplotlib </code>
-* <code> pip install pipreqs </code>
-* <code> pip freeze > requirements.txt </code>
 
 == Jenkins ==
 === Installation ===
