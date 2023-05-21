@@ -490,7 +490,6 @@ Manage Jenkins > Configure System >
 *** ''This eliminates the need to specify the DB for every <code>psql</code> invocation''
 ** <code>PYTHONUNBUFFERED=1</code> for Python
 *** ''This eliminates the need to specify <code>-u</code> option for every <code>python</code> invocation''
-* Jenkins Location > Jenkins URL = <code>http://localhost:4234/jenkins/</code>
 
 ==== Plugin-specific configuration ====
 
