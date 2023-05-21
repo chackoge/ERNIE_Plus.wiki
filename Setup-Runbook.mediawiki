@@ -338,7 +338,7 @@ HEREDOC
 Allocate hard drive space and create tablespaces. See [[Database Recipes#Server Performance Tuning|tips below]].
 
 * Make sure that the Postgres service user (<code>postgres</code>) can read and write to the parent and the actual tablespace directories
-* [https://postgrespro.com/list/thread-id/1861145 Create tablespace directories outside of <code>$PGADATA</code>]
+* Create tablespace directories [https://postgrespro.com/list/thread-id/1861145 outside of] <code>$PGDATA</code>:
 ```Bash
 sudo -u postgres mkdir -p /data2/pgsql/data/user_data /data2/pgsql/data/temp_data /data3/pgsql/data/open_citations_data
 ```
