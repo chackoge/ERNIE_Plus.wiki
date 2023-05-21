@@ -490,6 +490,7 @@ Manage Jenkins > Configure System >
 *** ''This eliminates the need to specify the DB for every <code>psql</code> invocation''
 ** <code>PYTHONUNBUFFERED=1</code> for Python
 *** ''This eliminates the need to specify <code>-u</code> option for every <code>python</code> invocation''
+* System Admin e-mail address = {arbitrary email to identify project server}
 
 ==== Plugin-specific configuration ====
 
@@ -498,19 +499,15 @@ In Manage Jenkins >
 ===== ANSI Color =====
 
 System Configuration > Configure System >
-* Brackets Dark: set the following colors (both in the color pair) >
-** Black: <code>#1d1f21</code>
-** Red: <code>#dc322f</code>
-** Green: <code>#85a300</code>
-** Yellow: <code>#d89333</code>
-** Blue: <code>#0050A0</code>
-** Magenta: <code>#b77fdb</code>
-** Cyan <code>#6c9ef8</code>
-** White: <code>#dddddd</code>
+* Global color map for all builds = <code>css</code>
+
+===== Dark Theme ===== 
+
+System Configuration > Configure System > Themes = Dark
 
 ===== Simple Theme ===== 
 
-System Configuration > Configure System > Theme >
+System Configuration > Configure System > Theme > Theme elements >
 *# Extra CSS:
 ```CSS
 .console-output, #description > div:first-child {
@@ -532,14 +529,14 @@ System Configuration > Configure System >
 
 ===== Next Executions =====
 
-System Configuration > Configure System >
+System Configuration > Configure System > Next Executions Configuration >
 * Date format = <code>yyyy-MM-dd 'at' HH:mm z</code>
 
 ===== Git plugin ===== 
 
 System Configuration > Configure System >
 * Global Config user.name Value = {arbitrary name to identify project server}
-* Global Config user.email = {arbitrary email to identify project server}
+* Global Config user.email = {System Admin e-mail address}
 * ''global user.* properties are used to configure git client globally and would take effect for all git CLI commit/push operations''
 
 ===== Slack Notification =====
