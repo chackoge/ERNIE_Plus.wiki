@@ -367,6 +367,19 @@ sudo firewall-cmd --permanent --add-service=postgresql
 sudo firewall-cmd --reload
 ```
 * [https://docs.oracle.com/en-us/iaas/Content/Bastion/Tasks/connectingtosessions.htm#allowing-network-access Allow Network Access From the Bastion for the Postgres port]
+* <code>sudo -u postgres nano $PGDATA/pg_hba.conf</code>. Set <code>host</code> authentication for all DBs as follows:
+```
+# TCP/IP local connections: disabled to support login as system accounts over a tunnel
+# Local server users can connect over TCP/IP using "-h localhost" option of "psql" or "pg_dump".
+# [DEFAULT] IPv4 local connections:
+#host    all             all             127.0.0.1/32            scram-sha-256
+# [DEFAULT] IPv6 local connections:
+#host    all             all             ::1/128                 scram-sha-256
+
+# SCRAM-SHA-256 authentication for all remote and tunnel users
+host    all             all             all                     scram-sha-256
+```
+* <code>sudo -u postgres pg_ctl reload --pgdata=$PGDATA</code>
 
 == Jenkins ==
 === Installation ===
