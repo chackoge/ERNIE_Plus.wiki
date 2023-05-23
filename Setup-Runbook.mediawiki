@@ -105,7 +105,7 @@ a string that can be pasted into the command line.
 
 === Increase session lifetimes ===
 
-Bastion session has a maximum lifetime of 3 hours. However, the sessions will be terminated if inactive for 30 minutes. To prevent this from happening:
+Bastion sessions have a maximum lifetime of 3 hours. However, the sessions will also be terminated if inactive for 30 minutes. To prevent this from happening for:
 * SSH shells: set <code>ServerAliveInterval</code> to ping server with keep-alive messages, for example: <code>ServerAliveInterval 60</code>
 * Postgres: use Keep-Alive queries
 ** In JetBrains IDEs: {Data Source} > Options > Run keep-alive query each = 60 sec.
