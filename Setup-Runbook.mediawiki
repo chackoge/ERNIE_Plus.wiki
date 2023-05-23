@@ -103,6 +103,14 @@ a string that can be pasted into the command line.
 #* OCI provides only private DNS, so a publicly available host has to be accessed by IP until you associate a hostname yourself: via <code>/etc/hosts</code>, configuring your own DNS records or using a Dynamic DNS third-party service.
 #* <code>rsync</code> works using <code>-e "ssh -l $user -J $oci_bastion_host"</code> option
 
+=== Increase session lifetimes ===
+
+Bastion session has a maximum lifetime of 3 hours. However, the sessions will be terminated if inactive for 30 minutes. To prevent this from happening:
+* SSH shells: set <code>ServerAliveInterval</code> to ping server with keep-alive messages, for example: <code>ServerAliveInterval 60</code>
+* Postgres: use Keep-Alive queries
+** In JetBrains IDEs: {Data Source} > Options > Run keep-alive query each = 60 sec.
+* Jenkins and other web servers: set a browser to auto-refresh a webpage, for example, using [https://autorefresh.io/ Auto Refresh Plus] in Chrome
+
 == Configure Linux ==
 
 * Increase <code>sudo</code> timeout: set <code>sudo sed --in-place --regexp-extended 's/(Defaults.*env_reset).*/\1,timestamp_timeout=60/' /etc/sudoers</code>
