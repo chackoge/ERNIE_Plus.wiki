@@ -348,13 +348,14 @@ Allocate hard drive space and create tablespaces. See [[Database Recipes#Server 
 * Make sure that the Postgres service user (<code>postgres</code>) can read and write to the parent and the actual tablespace directories
 * Create tablespace directories [https://postgrespro.com/list/thread-id/1861145 outside of] <code>$PGDATA</code>:
 ```Bash
-sudo -u postgres mkdir -p /data2/pgsql/data/user_data /data2/pgsql/data/temp_data /data3/pgsql/data/open_citations_data
+sudo -u postgres mkdir -p /data2/pgsql/data/user_data /data2/pgsql/data/temp_data /data2/pgsql/data/indexes_data /data3/pgsql/data/open_citations_data
 ```
 * Create tablespaces:
 ```SQL
-CREATE TABLESPACE user_tbs LOCATION '/data2/pgsql/data/user_data' OWNER devs;
-CREATE TABLESPACE temp_tbs LOCATION '/data2/pgsql/data/temp_data' OWNER devs;
-CREATE TABLESPACE open_citations_tbs LOCATION '/data3/pgsql/data/open_citations_data' OWNER devs;
+CREATE TABLESPACE user_tbs OWNER devs LOCATION '/data2/pgsql/data/user_data';
+CREATE TABLESPACE temp_tbs OWNER devs LOCATION '/data2/pgsql/data/temp_data';
+CREATE TABLESPACE indexes_tbs OWNER devs LOCATION '/data2/pgsql/data/indexes_data';
+CREATE TABLESPACE open_citations_tbs OWNER devs LOCATION '/data3/pgsql/data/open_citations_data';
 ```
 * Set default and temp tablespaces:
 ** Default tablespace (e.g. <code>user_tbs</code> below) must be created and empty
