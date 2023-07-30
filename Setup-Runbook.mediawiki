@@ -136,11 +136,12 @@ sudo dnf config-manager --enable ol8_codeready_builder
 * PCRE2 grep: <code>sudo dnf install -y pcre2-tools</code>
 * GNU Parallel: <code>sudo dnf install -y parallel</code>
 
-=== Storage ===
+=== Disks ===
 
 Add 3 x 1 TB disks. For each disk:
 * Home > Storage > Block Volumes > Create Block Volume > <code>vol{n}</code>
-* Select Availability Domain = *-AD-2 (= {VM's AD}). Leave other defaults.
+** Availability Domain = *-AD-2 (= {VM's AD}). Leave other defaults.
+** Backup policy: = Gold
 * Create Block Volume and wait until it becomes AVAILABLE
 * Home > Compute > Instances > {host} > Attached block volumes > Attach block volume > Attach > wait until it becomes Attached
 * Volume menu (ellipsis on the right) > Copy iSCSI Connect commands
