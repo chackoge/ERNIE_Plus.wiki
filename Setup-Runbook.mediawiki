@@ -390,6 +390,31 @@ host    all             all             all                     scram-sha-256
 ```
 * <code>sudo -u postgres pg_ctl reload --pgdata=$PGDATA</code>
 
+== Neo4j 4 ==
+=== Setup ===
+
+# Install [[Java-Recipes#OpenJDK_11_LTS|OpenJDK Java 11]]
+# Install Neo4j
+```Bash
+sudo rpm --import http://debian.neo4j.com/neotechnology.gpg.key
+{ cat <<'HEREDOC'
+[neo4j]
+name=Neo4j RPM Repository
+baseurl=http://yum.neo4j.com/stable
+enabled=1
+gpgcheck=1
+HEREDOC
+} | sudo tee /etc/yum.repos.d/neo4j.repo
+sudo yum install -y neo4j
+```
+
+=== User access ===
+
+```Cypher
+CREATE USER {username} SET PASSWORD 'password'
+```
+* Neo4j will prompt the user to change the password after the first login.
+
 == Jenkins ==
 === Installation ===
 
