@@ -340,7 +340,7 @@ Other options:
 
 ==== Neo4j Admin Import (Bulk Import) Tool ====
 
-* [https://neo4j.com/docs/operations-manual/current/tutorial/neo4j-admin-import/ The Import Tool] can be used to create a new DB from a dataseet of CSV files. It is very fast. For example, for an iRePORT PoC dataset of 521,565 nodes, 108,248 edges, 2,302,756 properties the ETL process took:
+* [https://neo4j.com/docs/operations-manual/current/tutorial/neo4j-admin-import/ The Import Tool] can be used to create a new DB from a dataseet of CSV files. It is very fast. For example, for a dataset of 521,565 nodes, 108,248 edges, 2,302,756 properties the ETL process took:
 *# CSV Export: 22m:44s
 *# Running Import Tool: 3.8s-4.2s
 * The tradeoff is an extremely fast performance, but a) creation of a new DB every time and b) rigid requirements on CSVs. If you can export the entire Neo4j data set in CSVs, the speed is usually worth a trade-off.
