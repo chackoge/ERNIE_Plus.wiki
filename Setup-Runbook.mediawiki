@@ -149,7 +149,8 @@ Add 3 x 1 TB disks. For each disk:
 * Check that the new disk is attached: <code>sudo fdisk -l</code> and grab the device name, e.g. <code>/dev/sdb</code>
 * Format, e.g. <code>sudo mkfs -t ext3 /dev/sdb</code>
 * Create a mount point, e.g.: <code>sudo mkdir /data1</code>
-* Add a permanent mount in <code>/etc/fstab</code> using [https://docs.oracle.com/en-us/iaas/Content/Block/References/fstaboptions.htm#Traditional_fstab_Options Traditional fstab Options], e.g.:
+* Add a permanent mount in <code>/etc/fstab</code> using [https://docs.oracle.com/en-us/iaas/Content/Block/References/fstaboptions.htm#Traditional_fstab_Options Traditional fstab Options]:
+** TBD []. If the disk is restored from a backup and attached to the same server, it might have the same UUID as another drive.
 ```
 sudo blkid # Copy disk UUID
 sudoedit /etc/fstab
