@@ -65,4 +65,6 @@ Do you think that GitHub Wiki content bodies are too narrow and you have to scro
 * [[GitHub toggle wiki sidebar|https://github.com/Mottie/GitHub-userscripts/wiki/GitHub-toggle-wiki-sidebar]] browser user script allows users to toggle hiding of Wiki sidebars and expanding content to the right.
 * [[GitHub Dark Script|https://github.com/StylishThemes/GitHub-Dark-Script]] browser user script allows users to toggle word-wrapping of triple-backquoted code blocks.
 
-[[https://render.bitstrips.com/v2/cpanel/321517cd-ff68-41a7-b0d1-e765680568a7-6d9f0b86-373a-47a6-95ac-8a9fa59f4c86-v1.png?transparent=1&palette=1&width=246&.png]]
+=== Team ===
+
+* Dima Korobskiy [[https://sdk.bitmoji.com/render/panel/1348e3e4-4836-43f0-9102-05b96488d98b-beb45680-9535-4567-94d8-7cec104226b9-v1.png?transparent=1&palette=1&width=246&.png]]
